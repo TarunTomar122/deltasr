@@ -6,7 +6,11 @@
 
 **DeltaSR-C** also uses motion and other signals already available from an H.264 decoder. The benchmark commands use `v4` as the model identifier and select these signals with `--flow codec` and the DeltaSR-C checkpoint.
 
-Read the [paper (PDF)](docs/paper/main.pdf) or the [interactive one-page summary](docs/onepager/index.html).
+Read the [paper (PDF)](docs/paper/main.pdf) or the [interactive one-page summary](https://taruntomar122.github.io/deltasr/).
+
+[![A bear crosses a driveway at night: compute stays low until it moves, and only the tiles it touches spike](docs/figs/bear.gif)](demos/bear.mp4)
+
+*A bear crosses a driveway at night. Left: the 320×180 input. Right: DeltaSR's 1280×720 output with charge spikes overlaid. Event compute stays near 5 G per frame on the empty scene and rises only while the bear moves through.*
 
 ---
 
