@@ -1,13 +1,15 @@
 \documentclass[10pt,twocolumn]{article}
 
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage{amsmath}
 \usepackage{booktabs}
 \usepackage{graphicx}
-\usepackage{hyperref}
+\usepackage{microtype}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{xcolor}
+\usepackage{hyperref}
 
-% Compact two-column page geometry without extra packages
 \setlength{\textwidth}{7.0in}
 \setlength{\textheight}{9.2in}
 \setlength{\oddsidemargin}{-0.25in}
@@ -16,30 +18,16 @@
 \setlength{\columnsep}{0.25in}
 
 \hypersetup{
+  pdftitle={DeltaSR: Spiking Video Upscaling with Online Alertness Tuning},
+  pdfauthor={Tarun Tomar},
   colorlinks=true,
   linkcolor=blue!60!black,
   citecolor=blue!60!black,
   urlcolor=blue!60!black
 }
 
-\newcommand{\figplaceholder}[2]{%
-  \fbox{%
-    \begin{minipage}[c][3.2cm][c]{0.95\linewidth}
-      \centering\small\color{gray}
-      \textbf{Figure placeholder:} \texttt{\detokenize{#1}}\\
-      \vspace{0.3em}
-      {\footnotesize #2}
-    \end{minipage}%
-  }%
-}
-
-\newcommand{\includeorplaceholder}[3]{%
-  \IfFileExists{#1}{%
-    \includegraphics[width=#2]{#1}%
-  }{%
-    \figplaceholder{#1}{#3}%
-  }%
-}
+\newcommand{\projectlinks}{\href{https://github.com/TarunTomar122/deltasr}{Code}, \href{https://huggingface.co/tarat122/deltasr}{model weights}, and the \href{https://taruntomar122.github.io/deltasr/}{one-page summary}}
+\newcommand{\gframe}{G/frame}
 
 \title{\textbf{DeltaSR: Spiking Video Upscaling with Online Alertness Tuning}\\[0.35em]
 \large Dynamic $\times 4$ super-resolution that trades compute for quality in real time, with no retraining}
@@ -51,16 +39,17 @@
 \maketitle
 
 \begin{abstract}
-Most video streams from webcams, video calls, doorbells, and security cameras come from fixed cameras where the background stays still from frame to frame.
-Conventional live video super-resolution (VSR) networks execute the same dense operations on every pixel of every frame, paying full compute even when nothing moves.
+Fixed-camera streams often have static backgrounds. Dense live video super-resolution (VSR) networks still process every pixel of every frame.
 We present \textbf{DeltaSR}, a 1.8\,M-parameter causal spiking recurrent $\times 4$ upscaler ($180\times 320 \to 720\times 1280$) built for event-driven execution.
-Every convolution input is a quantised charge neuron that transmits only when its integer activation changes by more than a learned per-channel threshold, while $4\times 4$ tile gating skips unchanged regions under a single run-time alertness $\tau$.
-Varying $\tau$ at inference smoothly trades quality for compute with no retraining: on clean video calls, event compute scales from 49.5\,G per frame at 34.23\,dB ($\tau=1$) down to 17.0\,G per frame at 33.40\,dB ($\tau=8$).
+Learned per-channel thresholds control when quantised charge neurons transmit activation changes. A run-time alertness setting $\tau$ controls when $4\times 4$ tiles reuse their previous output.
+Varying $\tau$ at inference trades quality for compute with no retraining: on clean video calls, event compute scales from 49.5\,\gframe{} at 34.23\,dB ($\tau=1$) down to 17.0\,\gframe{} at 33.40\,dB ($\tau=8$).
 To handle real-world compressed streams, we introduce \textbf{DeltaSR-C}, which replaces optical flow with H.264 decoder motion vectors and injects residual-magnitude, block-validity, and I-frame priors through zero-initialised $1\times 1$ adapters.
-On H.264 CRF~23 fixed-camera benchmarks, DeltaSR-C outperforms CDA-VSR (78.7\,G per frame) while using one-third to one-ninth of its compute: 31.89 vs.\ 31.62\,dB on calls (18.5\,G per frame), 37.29 vs.\ 36.70\,dB on doorbells (17.3\,G per frame), 38.34 vs.\ 37.77\,dB on webcams (25.9\,G per frame), 27.62 vs.\ 27.40\,dB on 40 MEVA security clips (8.4\,G per frame), and 36.56 vs.\ 36.15\,dB on 50 VCD2 webcam clips (24.2\,G per frame).
-On a single RTX 2080~Ti, spiking DeltaSR runs at 21.5--23.2\,ms mean latency (43--46\,fps).
-We also report where the approach does not win, including clean webcam clips with constant gesturing, ultra-low-budget still scenes against frame-reusing baselines, and busy compressed REDS4.
+On five fixed-camera benchmarks with H.264 at constant rate factor 23, DeltaSR-C improves luma peak signal-to-noise ratio over CDA-VSR while using 11--33\% of its event compute (78.7 billion multiply-adds per frame): 31.89 vs.\ 31.62\,dB on calls (18.5\,\gframe{}), 37.29 vs.\ 36.70\,dB on doorbells (17.3\,\gframe{}), 38.34 vs.\ 37.77\,dB on webcams (25.9\,\gframe{}), 27.62 vs.\ 27.40\,dB on 40 MEVA security clips (8.4\,\gframe{}), and 36.56 vs.\ 36.15\,dB on 50 VCD2 webcam clips (24.2\,\gframe{}).
+On a single RTX 2080~Ti, spiking DeltaSR runs at 21.5--23.2\,ms mean latency.
+Dense or frame-reusing baselines retain an advantage on some high-motion and very low-budget inputs.
 \end{abstract}
+
+\begin{center}\small \projectlinks\end{center}
 
 \section{Introduction}
 
@@ -71,7 +60,7 @@ Only a person's face, hands, or a passing object moves.
 
 Standard VSR models ignore this redundancy.
 Whether a scene is a busy handheld pan or an empty porch at night, a dense network runs the same billions of multiply-add operations on every frame.
-Event-driven and neuromorphic hardware offers a different cost model: computation is triggered only when a neuron's value changes enough to emit a spike~\citep{yik2025neurobench,neil2017delta}.
+Event-driven hardware can skip the synaptic work associated with silent neurons~\citep{yik2025neurobench,neil2017delta}.
 On such hardware, a model whose internal activity follows scene motion spends work only where the picture actually changes.
 
 We design a causal, quantisation-aware spiking recurrent upscaler (\textbf{DeltaSR}, 1.8\,M parameters) for $\times 4$ live upscaling ($180\times 320 \to 720\times 1280$) and a compressed-stream variant (\textbf{DeltaSR-C}).
@@ -79,44 +68,36 @@ Our method combines per-channel learned charge neurons, $4\times 4$ input tile g
 
 Our contributions are:
 \begin{itemize}
-  \item \textbf{Activity-proportional live VSR.} A 1.8\,M-parameter quantised spiking recurrent architecture (8-bit weights, 10-bit activations) whose event compute scales with scene motion, dropping to $\sim$5\,G per frame on an empty doorbell scene and rising only when an object enters.
-  \item \textbf{Online alertness tuning without retraining.} A single run-time alertness $\tau$ lets the user trade quality for compute on the fly (e.g., 34.23\,dB at 49.5\,G per frame to 33.40\,dB at 17.0\,G per frame on clean calls) with one set of weights.
-  \item \textbf{Still-scene stability.} A lightweight still-refresh rule rebuilds recurrent memory after 16 consecutive quiet frames, eliminating a 4.7--6.5\,dB late-clip drift on static scenes while never firing on busy video.
-  \item \textbf{Codec-aware spiking upscaling.} Replacing optical flow with H.264 decoder motion vectors and feeding residual, validity, and I-frame priors through zero-initialised $1\times 1$ adapters beats CDA-VSR across five compressed fixed-camera benchmarks at $1/3$--$1/9$ of its event compute, while preserving clean-video quality.
-  \item \textbf{Uniform evaluation and honest boundaries.} We evaluate against released causal baselines (including change-triggered frame-reuse variants) across six scene sets, report paired bootstrap intervals on 40 MEVA and 50 VCD2 clips, and document the regimes where dense or frame-reusing rivals remain better.
+  \item \textbf{Activity-proportional live VSR.} A 1.8\,M-parameter quantised spiking recurrent architecture (8-bit weights, 10-bit activations) whose event compute scales with scene motion, dropping to $\sim$5\,\gframe{} on an empty doorbell scene between dense refreshes and rising with motion.
+  \item \textbf{Online alertness tuning without retraining.} A single run-time alertness $\tau$ lets the user trade quality for compute on the fly (e.g., 34.23\,dB at 49.5\,\gframe{} to 33.40\,dB at 17.0\,\gframe{} on clean calls) with one set of weights.
+  \item \textbf{Still-scene stability.} A lightweight still-refresh rule rebuilds recurrent memory after 16 consecutive quiet frames, addressing a 4.7--6.5\,dB late-clip drift on static scenes with no refreshes observed on the busy REDS control.
+  \item \textbf{Codec-aware spiking upscaling.} Replacing optical flow with H.264 decoder motion vectors and feeding residual, validity, and I-frame priors through zero-initialised $1\times 1$ adapters beats CDA-VSR across five compressed fixed-camera benchmarks at 11--33\% of its event compute, with small changes in clean-video quality.
+  \item \textbf{Evaluation against causal baselines.} We evaluate against released causal baselines (including change-triggered frame-reuse variants) across six scene sets, report paired bootstrap intervals on 40 MEVA and 50 VCD2 clips, and document the regimes where dense or frame-reusing rivals remain better.
 \end{itemize}
 
 \section{Related Work}
 
-\paragraph{Live and recurrent VSR.}
-Offline VSR models such as BasicVSR++~\citep{chan2022basicvsrpp} propagate features bidirectionally across the full clip, achieving high restoration quality at the cost of non-causal latency.
-Causal (online) VSR models process frames strictly in arrival order.
-FRVSR~\citep{sajjadi2018frvsr} warps the previous high-resolution estimate using learned optical flow, and TecoGAN~\citep{chu2020tecogan} adds adversarial temporal coherence on a similar recurrent backbone.
-Per-frame image upscalers such as EDSR-baseline~\citep{lim2017edsr} are trivially causal but ignore temporal redundancy.
-More recently, TS-Mamba~\citep{tsmamba} applies shifted state-space blocks to online VSR, reaching 30.74\,dB on clean REDS4 at $\sim$112\,G per frame.
-All of these models execute fixed dense compute per frame regardless of scene motion.
+\subsection{Online and Recurrent VSR}
+BasicVSR and BasicVSR++~\citep{chan2021basicvsr,chan2022basicvsrpp} propagate features in both temporal directions. Online models use only the current and past frames. Frame-Recurrent VSR (FRVSR)~\citep{sajjadi2018frvsr} warps the preceding high-resolution estimate, and TecoGAN~\citep{chu2020tecogan} adds an adversarial loss for temporal coherence. The recurrent residual network (RRN)~\citep{isobe2020rrn} propagates a hidden state without explicit flow. The Mobile AI challenges evaluate models on mobile hardware~\citep{ignatov2021mai,ignatov2023mai}. TS-Mamba~\citep{tsmamba} selects past tokens along motion trajectories and aggregates them with shifted state-space blocks.
 
-\paragraph{Compressed VSR.}
-Real video arrives compressed.
-COMISR~\citep{li2021comisr} restores compressed streams using detail-aware recurrence, though its released weights target blur-downsampling (BD) rather than bicubic (BI) degradation.
-CDA-VSR~\citep{wang2026cdavsr} is an online compressed-domain VSR network that extracts motion vectors, residual maps, and frame types directly from the H.264 decoder to guide deformable alignment, gated fusion, and frame-type-aware reconstruction.
-Our DeltaSR-C uses the same decoder priors, but pairs them with spiking charge neurons and tile gating so static regions cost almost no work.
+Long, quiet sequences can destabilise recurrent VSR~\citep{chiche2022stable}. Chiche et al. constrain the recurrent mapping for stability. DeltaSR periodically rebuilds recurrent state on quiet frames and uses a causal feature bank that reads from several past times.
 
-\paragraph{Spiking, event-driven, and delta networks.}
-Delta networks~\citep{neil2017delta} transmit activation changes only when they exceed a threshold, turning temporal stability in recurrent networks into exact multiply-add savings on event-driven processors.
-NeuroBench~\citep{yik2025neurobench} formalises synaptic event counts as a hardware-independent workload metric for neuromorphic algorithms alongside dense baselines.
-Our charge neurons follow this principle on an integer quantisation grid so that the accumulated receiver state equals the underlying integer network up to thresholded differences.
+\subsection{Delta Inference and Spiking Networks}
+Delta Networks~\citep{neil2017delta} send changes in recurrent activations once they cross a threshold. Sigma Delta Quantized Networks~\citep{oconnor2016sigma} propagate discretised activation changes and integrate them at the receiver. Event Neural Networks (EvNets)~\citep{dutson2022evnets} use local neuron state and transmission policies to suppress small updates in video. Skip-Convolutions~\citep{habibian2021skip} gate spatial residuals within layers, and DeltaCNN~\citep{parger2022deltacnn} implements sparse updates through convolutional networks on GPUs.
 
-\paragraph{Adaptive compute.}
-Dynamic inference methods often require training separate models per budget, adding routing heads, or gating whole frames.
-A simple baseline for fixed cameras is change-triggered frame reuse: skip an entire frame or region when pixel change is small and refresh periodically.
-We benchmark both Mobile~RRN and EDSR-baseline with change-triggered reuse ($\tau \in \{0,\dots,8\}$, refresh every 30 frames) to separate gains from simple frame skipping from those of fine-grained charge neurons and tile-level recurrence.
+DeltaSR uses learned per-channel charge thresholds on a quantised grid within a recurrent upscaler. Its integer spikes carry signed activation differences. SNNSIR~\citep{xu2025snnsir} uses binary spikes for stereo image restoration, including super-resolution. We train the hard charge gate with a surrogate gradient~\citep{neftci2019surrogate} and report event multiply-adds as a hardware-independent workload measure~\citep{yik2025neurobench}.
+
+\subsection{Spatially Adaptive VSR}
+Spatially Adaptive Computation Time~\citep{figurnov2017sact} selects the depth executed at each image location. MIA-VSR~\citep{zhou2024mia} learns block masks from feature similarity within a bidirectional video transformer. DeltaSR checks input change in tiles, reuses output and recurrent state on inactive tiles, and exposes the tile threshold as a run-time alertness setting. We compare this with a whole-frame reuse baseline that periodically refreshes the output.
+
+\subsection{Compressed Video}
+FAST~\citep{zhang2017fast} uses decoder motion vectors and residuals to transfer super-resolved pixels across frames. COMISR~\citep{li2021comisr} combines detail-preserving flow, recurrent warping, and Laplacian enhancement. CDA-VSR~\citep{wang2026cdavsr} uses decoder motion vectors for deformable alignment, residuals for gated fusion, and frame types to adapt reconstruction. DeltaSR-C replaces estimated flow with decoder motion on P-frames and uses residual magnitude, block validity, and I-frame flags to condition a charge-based upscaler.
 
 \section{Method}
 
-\begin{figure*}[t]
+\begin{figure*}[!t]
   \centering
-  \includeorplaceholder{figs/architecture.pdf}{\textwidth}{Block diagram of DeltaSR and DeltaSR-C: encoder, SPyNet or H.264 decoder motion vectors, 4-group offset alignment and multi-age feature bank (t-1, t-2, t-4), 12x80 residual trunk with charge neurons, tile gating, and x4 upsampler.}
+  \includegraphics[width=\textwidth]{figs/architecture.pdf}
   \caption{Overview of \textbf{DeltaSR} and \textbf{DeltaSR-C}. Every convolution input passes through a quantised charge neuron (10-bit activations, 8-bit weights). Tile gating skips $4\times 4$ low-resolution tiles whose mean absolute input change falls below $\tau$. In DeltaSR-C, H.264 decoder motion vectors replace SPyNet on P-frames, and zero-initialised $1\times 1$ adapters inject residual magnitude, inter/skip validity, and the I-frame flag.}
   \label{fig:arch}
 \end{figure*}
@@ -126,7 +107,7 @@ Given a low-resolution frame $I_t$ of shape $3 \times 180 \times 320$, DeltaSR p
 The network has 1.8\,M parameters and is trained with quantisation-aware 8-bit weights and 10-bit activations from the first step.
 
 \paragraph{Motion and encoding.}
-A frozen SPyNet~\citep{ranjan2017spynet} runs at half resolution to estimate optical flow from frame $t$ to $t-1$ (4.9\,G per frame, non-spiking).
+A frozen SPyNet~\citep{ranjan2017spynet} runs at half resolution to estimate optical flow from frame $t$ to $t-1$ (4.9\,\gframe{}, non-spiking).
 On tiles whose input did not change, the flow is zeroed so static content stays locked.
 A shallow convolutional encoder (stem and two residual blocks, 48 channels) extracts current-frame features.
 
@@ -147,8 +128,8 @@ When a new quantised code $q_t(p,c)$ arrives, the neuron computes the difference
 \begin{equation}
   r_t = r_{t-1} + \mathbf{1}\!\left[|q_t - r_{t-1}| \ge k_c\right] \cdot (q_t - r_{t-1}).
 \end{equation}
-Downstream receivers accumulate incoming spikes, so the convolution output equals that of the integer network whenever $d$ is sent, and costs zero multiply-adds when a neuron stays silent.
-During training, the hard gate is used in the forward pass with a sigmoid surrogate gradient so per-channel thresholds adapt under a small work penalty.
+Downstream receivers accumulate incoming spikes. The convolution agrees with dense evaluation on the held input codes. Each transmitted difference updates the corresponding code exactly, and a silent neuron triggers no multiply-adds.
+During training, the hard gate is used in the forward pass with a sigmoid surrogate gradient~\citep{neftci2019surrogate} so per-channel thresholds adapt under a small work penalty.
 
 \subsection{Tile Gating and Online Alertness \texorpdfstring{$\tau$}{tau}}
 Charge neurons suppress small internal changes, while tile gating eliminates redundant computation right at the input.
@@ -161,45 +142,45 @@ Because $\tau$ is only a test-time input mask threshold, it can be changed on ev
 Setting $\tau=1$ preserves near-dense sensitivity; raising $\tau$ up to 8 progressively trades small PSNR drops for lower event compute.
 
 \subsection{Still Refresh}
-On long static clips with small noise or subtle lighting shifts, skipped tiles and thresholded recurrent updates can accumulate drift.
+On long static clips with small noise or subtle lighting shifts, skipped tiles and thresholded recurrent updates can accumulate drift. Long-horizon instability has also been observed in dense recurrent VSR~\citep{chiche2022stable}.
 On clean video calls without refresh, frames 50--99 fell 4.7--6.5\,dB below frames 5--19.
 The still-refresh rule rebuilds recurrent state from the current frame after 16 consecutive quiet frames (defined as at least 50\% of tiles inactive).
 Refresh frames are counted at full dense cost in our compute ledger.
 On busy moving-camera video (REDS), the quiet condition is never met and still refresh never fires.
 
 \subsection{Codec-Aware Variant (DeltaSR-C)}
-For H.264 streams, we extract bitstream priors from a patched FFmpeg~7.1.3 decoder: list-0 quarter-pel motion vectors, residual magnitude ($|\text{residual}|/255$), an inter/skip block validity map, and a binary I-frame flag---the same priors used by CDA-VSR~\citep{wang2026cdavsr}.
+For H.264 streams, we extract bitstream priors from a patched FFmpeg~7.1.3 decoder: list-0 quarter-pel motion vectors, residual magnitude ($|\text{residual}|/255$), an inter/skip block validity map, and a binary I-frame flag---similar to the bitstream signals used by CDA-VSR~\citep{wang2026cdavsr}.
 
 \paragraph{Decoder flow replacement.}
-On P-frames, decoded motion vectors directly replace SPyNet, removing the 4.9\,G per frame optical-flow overhead.
+On P-frames, decoded motion vectors directly replace SPyNet, removing the 4.9\,\gframe{} optical-flow overhead.
 On I-frames, recurrent memory restarts cleanly (counted at dense cost).
-Simply swapping SPyNet for decoder motion vectors with no retraining reduces event compute by 7--16\% while changing PSNR by at most 0.03\,dB.
+Swapping SPyNet for decoder motion vectors with no retraining reduces event compute by 11--15\% on the three fixed-camera sets while changing Y-PSNR by at most 0.033\,dB across all four sets.
 
-\paragraph{Zero-initialised codec adapters.}
+\paragraph{Codec adapters.}
 Two zero-initialised $1\times 1$ convolutions feed the three-channel codec map ($|\text{residual}|/255$, validity, I-frame flag) into the alignment head and the reconstruction input.
 Because they start at zero, the model begins fine-tuning at the exact operating point of DeltaSR and retains clean-video behaviour when codec inputs are absent.
 
 \paragraph{No still refresh on compressed streams.}
 With H.264 GOP~30 encoding, I-frames already reset the recurrent state every 30 frames.
-Turning still refresh off on compressed streams preserves identical quality while cutting work by 8--14\% (for example, on calls, 31.63\,dB at 18.9\,G per frame without refresh vs.\ 31.63\,dB at 21.7\,G per frame with refresh).
+At 132.5k, disabling still refresh on compressed calls reduces event compute from 21.7 to 18.9\,\gframe{} (about 13\%). Both runs score 31.63\,dB to two decimal places.
 
 \section{Training}
 
 \paragraph{DeltaSR.}
-We train DeltaSR from scratch on the public REDS dataset~\citep{nah2019reds} (moving-camera video) using 15-frame windows of $64\times 64$ low-resolution crops, batch size 8, and Charbonnier loss on every frame.
+We train DeltaSR from scratch on the public REalistic and Diverse Scenes (REDS) dataset~\citep{nah2019reds} (moving-camera video) using 15-frame windows of $64\times 64$ low-resolution crops, batch size 8, and Charbonnier loss on every frame.
 To expose the recurrent state and tile gating to static content during training, 20\% of training windows are built from a repeated frame.
-We optimise with Adam at learning rate $4\times 10^{-4}$ for 100k steps, followed by a cosine cool-down to 130k steps (+0.10\,dB), maintaining exponential moving average (EMA) weights.
+We use Adam with an initial learning rate of $4\times 10^{-4}$. The cosine schedule changes at 25k updates, when we start maintaining exponential moving average (EMA) weights. A final cosine decay spans updates 100k to 130k.
 During the final 30k steps, charge neurons are enabled with learned per-channel thresholds and a small work penalty.
-On REDS4 (strict fp32, RGB PSNR), DeltaSR reaches 30.31\,dB dense (30.311\,dB) and 30.30\,dB spiking (30.296\,dB), using $\sim$73\% of dense work on REDS.
+On REDS4 (32-bit floating-point evaluation), DeltaSR reaches 30.311\,dB RGB-PSNR in dense mode and 30.296\,dB with spikes, at about 73\% of dense compute.
 
 \paragraph{Codec-aware fine-tuning (DeltaSR-C).}
-Starting from the 130k base EMA checkpoint, we fine-tune on a 50/50 mix of REDS and 31 Microsoft VCD~\citep{microsoftvcd} talking-head clips (after screening so that the people and rooms in the 6 webcam test clips are held out).
+Starting from the 130k base EMA checkpoint, we fine-tune on a 50/50 mix of REDS and 31 clips from the Microsoft Video Conferencing Dataset (VCD)~\citep{microsoftvcd} (after screening so that the people and rooms in the 6 webcam test clips are held out).
 Half of the training draws are re-encoded with H.264 CRF~23 (single reference, no B-frames, GOP~30) and paired with decoder priors; the other half remain clean.
-We train on 100-frame windows of $64\times 64$ crops (batch size 2), updating only the $1\times 1$ codec adapters for 500 steps, then all weights at a constant learning rate of $5\times 10^{-5}$ with reconstruction loss only for 10k updates ($130\text{k} \to 140\text{k}$) on a single 1/7 H200 slice.
+We train on 100-frame windows of $64\times 64$ crops (batch size 2), updating only the $1\times 1$ codec adapters for 500 steps, then all weights at a constant learning rate of $5\times 10^{-5}$ with reconstruction loss only for the remainder of the 10k-update fine-tune.
 
 \paragraph{Fine-tuning controls.}
 To isolate the value of codec priors, we trained a reconstruction-only control (same data and schedule, no codec inputs) and a gated control.
-At 2.5k updates, the codec-aware model beat the reconstruction-only control on compressed calls, doorbells, and webcams by $+0.04$, $+0.21$, and $+0.40$\,dB respectively, while preserving clean quality (the reconstruction-only control lost up to 0.38\,dB on clean doorbells).
+At 2.5k updates, the codec-aware model beat the reconstruction-only control on compressed calls, doorbells, and webcams by $+0.04$, $+0.21$, and $+0.40$\,dB, respectively. The codec-aware model was 0.12\,dB below the base model on clean doorbells, where the reconstruction-only control lost 0.38\,dB.
 
 \section{Benchmark and Compute Accounting}
 
@@ -208,55 +189,54 @@ We evaluate on four fixed-manifest scene sets (100 frames per clip):
 \begin{itemize}
   \item \textbf{Calls} (6 clips): public-domain Xiph video-conferencing clips.
   \item \textbf{Webcams} (6 clips): Microsoft VCD~\citep{microsoftvcd} talking-head clips (CDLA-Permissive-2.0), people and rooms held out from training.
-  \item \textbf{Doorbells} (5 clips): public-domain Wikimedia Commons doorbell and home-camera clips.
-  \item \textbf{REDS dev} (4 clips): REDS training clips 240, 245, 250, and 255, held out as a busy moving-camera control.
+  \item \textbf{Doorbells} (5 clips): doorbell and home-camera clips from Wikimedia Commons, listed in the \href{https://github.com/TarunTomar122/deltasr/blob/main/release/MANIFEST.json}{release manifest}.
+  \item \textbf{REDS dev} (4 clips): REDS validation clips 240, 245, 250, and 255, held out from training as a busy moving-camera control.
 \end{itemize}
 
 \paragraph{Larger independent sets.}
-To verify generalisation beyond small clip counts, we construct two larger test sets selected prior to scoring via fixed hash ordering, camera-motion screening, and blind overlap review against training people and rooms:
+To verify generalisation beyond small clip counts, we construct two larger test sets selected prior to scoring via fixed hash ordering, camera-motion screening, and overlap screening against training people and rooms:
 \begin{itemize}
-  \item \textbf{webcams-vcd2} (50 clips): 50 distinct speakers from Microsoft VCD2 (CDLA-Permissive-2.0).
-  \item \textbf{cctv-meva} (40 clips): 40 ground-camera clips from MEVA~\citep{corona2021meva} spanning 23 cameras and 4 sites (CC BY 4.0).
+  \item \textbf{webcams-vcd2} (50 clips): 50 distinct speakers from Microsoft VCD2~\citep{naderi2026vcd2} (CDLA-Permissive-2.0).
+  \item \textbf{cctv-meva} (40 clips): 40 ground-camera clips from the Multiview Extended Video with Activities (MEVA) dataset~\citep{corona2021meva} spanning 23 cameras and 4 sites (CC BY 4.0).
 \end{itemize}
 
 \paragraph{Degradation and protocols.}
 High-resolution 720p clips are downsampled $\times 4$ via MATLAB bicubic interpolation to $180\times 320$.
-For the compressed track (\texttt{h264-crf23}), low-resolution clips are re-encoded with \texttt{x264} at CRF~23 (single reference, no B-frames, GOP~30); every model sees identical decoded frames.
-Primary scores report full-frame BT.601 luma PSNR (Y-PSNR, no border crop) averaged over clips; RGB-PSNR is also recorded.
+For the compressed track (\texttt{h264-crf23}), low-resolution clips are re-encoded with \texttt{x264} at constant rate factor (CRF) 23 with one reference, no B-frames, and a 30-frame group of pictures (GOP). Every model sees identical decoded frames.
+Primary scores report full-frame BT.601 luma PSNR (Y-PSNR, no border crop), averaged over frames and then across clips. We also record RGB-PSNR.
 We additionally evaluate REDS4 under CDA-VSR's own protocol (FFmpeg~4.3.8 \texttt{libx264} medium, 24\,fps, GOP~25, no B-frames, CRF~23 capped at 500\,kb/s, RGB PSNR, no crop), where our run of CDA-VSR scores 26.55\,dB (26.545\,dB) versus 26.70\,dB reported in its paper.
 
 \paragraph{Rivals.}
-We compare against released causal weights of Mobile~RRN, FRVSR~\citep{sajjadi2018frvsr}, TecoGAN~\citep{chu2020tecogan}, CDA-VSR~\citep{wang2026cdavsr}, EDSR-baseline~\citep{lim2017edsr} (per-frame), and bicubic interpolation.
-We also pair Mobile~RRN and EDSR-baseline with change-triggered frame reuse ($\tau \in \{0,\dots,8\}$, refresh every 30 frames).
-Released COMISR~\citep{li2021comisr} and EGVSR weights target blur-downsampling (BD) and score below bicubic on our bicubic (BI) inputs, so they are excluded from charts.
-TMP weights were unavailable.
+We evaluate Mobile~RRN from the \href{https://github.com/MediaTek-NeuroPilot/mai22-real-time-video-sr}{Mobile AI \& AIM 2022 release}~\citep{ignatov2023mai}. We compare with released weights for FRVSR~\citep{sajjadi2018frvsr}, TecoGAN~\citep{chu2020tecogan}, CDA-VSR~\citep{wang2026cdavsr}, the per-frame enhanced deep residual network (EDSR-baseline)~\citep{lim2017edsr}, and bicubic interpolation.
+We also test Mobile~RRN with whole-frame reuse at pixel-change thresholds of 0, 1, 2, 3, 4, and 8, with a refresh every 30 frames.
+Released COMISR~\citep{li2021comisr} and EGVSR~\citep{cao2021egvsr} weights target blur-downsampling (BD) and score below bicubic on our bicubic (BI) inputs, so they are excluded from charts.
 
 \paragraph{Statistics.}
 Paired differences against rivals use 20,000-resample paired bootstrap confidence intervals (95\%), resampling whole clips (and whole cameras for MEVA to account for camera correlation).
 
 \paragraph{Compute accounting.}
-We report \emph{event compute} in billions of multiply-adds per output frame (G per frame): multiply-adds actually triggered by spikes plus the full dense cost of every non-spiking component (optical flow, adapters, interpolation, heads).
+Event compute counts the multiply-adds triggered by spikes plus the full cost of non-spiking components (optical flow, adapters, interpolation, and heads). We report billions of multiply-adds per output frame (\gframe{}).
 Cold starts, I-frame restarts, and still refreshes are counted at full dense cost.
 Video decoding is common to all models and excluded.
-All rivals are measured at full per-frame cost using the same counter, which matches BasicVSR++'s published count within 4\%.
-On a standard GPU, DeltaSR executes densely at $\sim$112\,G per frame; the event count reflects what an event-driven processor executes.
-With a fused FP16 kernel and CUDA graphs on one RTX 2080~Ti, spiking DeltaSR runs at 21.5--23.2\,ms mean latency and 23--26\,ms worst-frame latency (43--46\,fps).
+We use the same counter for all models. Frame reuse is charged for frames that actually run the baseline. The counter matches the published BasicVSR++ count~\citep{chan2022basicvsrpp} within 4\%.
+On a standard GPU, DeltaSR executes densely at $\sim$112\,\gframe{}; the event count reflects what an event-driven processor executes.
+With a fused FP16 kernel and CUDA graphs on one RTX 2080~Ti, spiking DeltaSR runs at 21.5--23.2\,ms mean latency and 23--26\,ms worst-frame latency.
 For context, CDA-VSR reports 10.8\,ms on an RTX 3090.
 
 \section{Results}
 
 \subsection{Clean Fixed-Camera Frontier}
 
-\begin{figure*}[t]
+\begin{figure*}[!t]
   \centering
-  \includeorplaceholder{figs/frontier_clean.pdf}{\textwidth}{Quality (Y-PSNR) vs. event compute (G per frame) on clean calls, webcams, doorbells, and REDS dev.}
-  \caption{Clean $\times 4$ quality vs.\ compute on six scene sets (higher is better, left is cheaper; log compute axis). The blue line is DeltaSR across alertness settings $\tau$ (big dot $\tau=2$); the orange diamond is DeltaSR-C, the same weights used on compressed video. Grey dots are other live models. The line under each title compares our best point with the strongest rival.}
+  \includegraphics[width=\textwidth]{figs/frontier_clean.pdf}
+  \caption{Clean $\times 4$ quality vs.\ compute on six scene sets. Compute is on a log scale. The blue line is DeltaSR across alertness settings $\tau$ (big dot $\tau=2$); the orange diamond is DeltaSR-C, the with the same checkpoints on the five fixed-camera sets. Grey dots are other live models. The line under each title compares the better DeltaSR or DeltaSR-C result at $\tau=2$ with the strongest rival.}
   \label{fig:frontier_clean}
 \end{figure*}
 
-\begin{table*}[t]
+\begin{table*}[!t]
   \centering
-  \caption{Clean $\times 4$ benchmark (Y-PSNR in dB / event compute in G per frame). DeltaSR and DeltaSR-C use $\tau=2$ with still refresh.}
+  \caption{Clean $\times 4$ benchmark (Y-PSNR in dB / event compute in \gframe{}). DeltaSR and DeltaSR-C (140k) use $\tau=2$ with still refresh.}
   \label{tab:clean}
   \small
   \begin{tabular}{lcccc}
@@ -276,25 +256,25 @@ For context, CDA-VSR reports 10.8\,ms on an RTX 3090.
 \end{table*}
 
 Table~\ref{tab:clean} and Figure~\ref{fig:frontier_clean} compare models on clean $\times 4$ video.
-On calls, DeltaSR with still refresh is the best model at every compute level from $\sim$17\,G per frame upward, matching EDSR-baseline (34.10\,dB at 114.2\,G per frame) at $\tau=2$ (34.11\,dB at 26.1\,G per frame, $4.4\times$ less work) and surpassing it at $\tau=1$ (34.23\,dB at 49.5\,G per frame).
-On webcams, DeltaSR leads from $\sim$28\,G per frame upward (42.28\,dB at 33.0\,G per frame; 42.62\,dB at 44.4\,G per frame with $\tau=1$).
-On doorbells, DeltaSR leads up to $\sim$31\,G per frame (40.32\,dB at 20.6\,G per frame; 40.49\,dB at 26.9\,G per frame with $\tau=1$), while FRVSR (40.63\,dB at 63.6\,G per frame) and EDSR-baseline (40.87\,dB at 114.2\,G per frame) reach higher PSNR at 2--5$\times$ the compute.
-On the busy REDS dev control, DeltaSR reaches 31.48\,dB at 79.0\,G per frame, well ahead of FRVSR (29.88\,dB) and Mobile~RRN (29.71\,dB).
+On calls, DeltaSR reaches 33.40\,dB at 17.0\,\gframe{} ($\tau=8$) and 34.11\,dB at 26.1\,\gframe{} ($\tau=2$). EDSR-baseline reaches 34.10\,dB at 114.2\,\gframe{}.
+On webcams, DeltaSR reaches 42.28\,dB at 33.0\,\gframe{} ($\tau=2$), ahead of FRVSR's 42.02\,dB at 63.6\,\gframe{}. Mobile~RRN is competitive at lower budgets.
+On doorbells, DeltaSR reaches 40.49\,dB at 26.9\,\gframe{} ($\tau=1$). FRVSR (40.63\,dB at 63.6\,\gframe{}) and EDSR-baseline (40.87\,dB at 114.2\,\gframe{}) achieve higher PSNR with more compute.
+On the busy REDS dev control, DeltaSR reaches 31.48\,dB at 79.0\,\gframe{}, well ahead of FRVSR (29.88\,dB) and Mobile~RRN (29.71\,dB).
 
-Crucially, codec-aware fine-tuning does not degrade clean performance: at $\tau=2$ with still refresh, DeltaSR-C slightly improves over DeltaSR on calls (34.13 vs.\ 34.11\,dB), doorbells (40.37 vs.\ 40.32\,dB), and webcams (42.41 vs.\ 42.28\,dB), while staying within 0.09\,dB on REDS dev (31.39 vs.\ 31.48\,dB).
+At $\tau=2$ with still refresh, DeltaSR-C slightly improves over DeltaSR on calls (34.13 vs.\ 34.11\,dB), doorbells (40.37 vs.\ 40.32\,dB), and webcams (42.41 vs.\ 42.28\,dB), while staying within 0.09\,dB on REDS dev (31.39 vs.\ 31.48\,dB).
 
 \subsection{Compressed Video vs.\ CDA-VSR}
 
-\begin{figure*}[t]
+\begin{figure*}[!t]
   \centering
-  \includeorplaceholder{figs/frontier_h264.pdf}{\textwidth}{Quality (Y-PSNR) vs. event compute (G per frame) on H.264 CRF 23 calls, webcams, and doorbells.}
-  \caption{Compressed H.264 CRF~23 quality vs.\ compute (log compute axis). DeltaSR-C (orange; big dot = final $\tau=2$) sits above CDA-VSR (dark dot) on every fixed-camera set at $1/3$--$1/9$ of its compute; on busy REDS dev CDA-VSR leads. The line under each title compares the two.}
+  \includegraphics[width=\textwidth]{figs/frontier_h264.pdf}
+  \caption{Compressed H.264 CRF~23 quality vs.\ compute (log compute axis). DeltaSR-C (orange) exceeds CDA-VSR (dark) on the five fixed-camera sets. CDA-VSR leads on REDS dev. The large dots mark $\tau=2$: 140k on calls, webcams, and doorbells, 135k on MEVA and VCD2, and 132.5k with still refresh on REDS dev. The small points use 132.5k.}
   \label{fig:frontier_h264}
 \end{figure*}
 
-\begin{table*}[t]
+\begin{table*}[!t]
   \centering
-  \caption{Compressed H.264 CRF~23 benchmark (Y-PSNR in dB / event compute in G per frame). DeltaSR-C uses $\tau=2$, decoder motion vectors, and still refresh off.}
+  \caption{Compressed H.264 CRF~23 benchmark (Y-PSNR in dB / event compute in \gframe{}). DeltaSR-C uses the 140k checkpoint at $\tau=2$, with decoder motion vectors and still refresh off.}
   \label{tab:h264}
   \small
   \begin{tabular}{lccc}
@@ -303,7 +283,7 @@ Crucially, codec-aware fine-tuning does not degrade clean performance: at $\tau=
     \midrule
     Bicubic & 29.78 / 0.1 & 35.85 / 0.1 & 35.07 / 0.1 \\
     Mobile RRN & 30.96 / 27.3 & 36.89 / 27.3 & 36.18 / 27.3 \\
-    Mobile RRN + reuse ($\tau=2$) & 31.15 / 17.1 & 36.75 / 24.1 & 36.24 / 14.1 \\
+    Mobile RRN + reuse (threshold 2) & 31.15 / 17.1 & 36.75 / 24.1 & 36.24 / 14.1 \\
     FRVSR~\citep{sajjadi2018frvsr} & 31.07 / 63.6 & 36.87 / 63.6 & 36.52 / 63.6 \\
     TecoGAN~\citep{chu2020tecogan} & 30.20 / 63.6 & 36.14 / 63.6 & 35.38 / 63.6 \\
     EDSR-baseline~\citep{lim2017edsr} & 31.10 / 114.2 & 36.84 / 114.2 & 36.58 / 114.2 \\
@@ -317,26 +297,26 @@ Crucially, codec-aware fine-tuning does not degrade clean performance: at $\tau=
 
 Table~\ref{tab:h264} and Figure~\ref{fig:frontier_h264} show results on H.264 CRF~23 streams.
 DeltaSR, trained only on clean REDS, trails CDA-VSR because it amplifies compression artefacts.
-With codec priors and mixed-domain fine-tuning, DeltaSR-C ($\tau=2$, refresh off) outperforms CDA-VSR (78.7\,G per frame) on all three fixed-camera sets at a fraction of the compute:
+With codec priors and mixed-domain fine-tuning, DeltaSR-C ($\tau=2$, refresh off) outperforms CDA-VSR (78.7\,\gframe{}) on all three small fixed-camera sets.
 \begin{itemize}
-  \item \textbf{Calls:} 31.89\,dB at 18.5\,G per frame vs.\ CDA-VSR 31.62\,dB ($4.3\times$ less compute).
-  \item \textbf{Webcams:} 38.34\,dB at 25.9\,G per frame vs.\ CDA-VSR 37.77\,dB ($3.0\times$ less compute).
-  \item \textbf{Doorbells:} 37.29\,dB at 17.3\,G per frame vs.\ CDA-VSR 36.70\,dB ($4.5\times$ less compute).
+  \item \textbf{Calls:} 31.89\,dB at 18.5\,\gframe{} vs.\ CDA-VSR 31.62\,dB (23\% of the compute).
+  \item \textbf{Webcams:} 38.34\,dB at 25.9\,\gframe{} vs.\ CDA-VSR 37.77\,dB (33\% of the compute).
+  \item \textbf{Doorbells:} 37.29\,dB at 17.3\,\gframe{} vs.\ CDA-VSR 36.70\,dB (22\% of the compute).
 \end{itemize}
-Paired bootstrap 95\% intervals at 135k updates confirm positive margins on every set: $+0.19$ [$+0.14$, $+0.24$]\,dB on calls, $+0.55$ [$+0.28$, $+0.84$]\,dB on doorbells, and $+0.47$ [$+0.15$, $+0.79$]\,dB on webcams.
+Paired bootstrap 95\% intervals at 135k updates confirm positive margins on every set: $+0.19$ [$+0.14$, $+0.24$]\,dB on calls, $+0.55$ [$+0.28$, $+0.87$]\,dB on doorbells, and $+0.47$ [$+0.15$, $+0.78$]\,dB on webcams.
 
 \subsection{Larger Independent Sets (MEVA and VCD2)}
 
-\begin{figure}[t]
+\begin{figure}[!t]
   \centering
-  \includeorplaceholder{figs/bigsets.pdf}{\linewidth}{Results on 40 MEVA CCTV clips and 50 VCD2 webcam clips (clean and H.264 CRF 23).}
-  \caption{Evaluation on larger independent datasets: 40 MEVA security-camera clips and 50 VCD2 webcam clips.}
+  \includegraphics[width=\linewidth]{figs/bigsets.pdf}
+  \caption{Per-clip Y-PSNR gains of DeltaSR-C (135k, $\tau=2$, decoder flow, still refresh off) over CDA-VSR on 40 MEVA and 50 VCD2 clips. Diamonds show mean gains with paired 95\% bootstrap intervals.}
   \label{fig:bigsets}
 \end{figure}
 
-\begin{table*}[t]
+\begin{table*}[!t]
   \centering
-  \caption{Larger independent sets (Y-PSNR in dB / event compute in G per frame). DeltaSR-C is evaluated at 135k ($\tau=2$; still refresh on for clean, off with decoder flow for H.264 CRF~23).}
+  \caption{Larger independent sets (Y-PSNR in dB / event compute in \gframe{}). DeltaSR-C is evaluated at 135k ($\tau=2$; still refresh on for clean, off with decoder flow for H.264 CRF~23).}
   \label{tab:bigsets}
   \small
   \begin{tabular}{lcccc}
@@ -347,8 +327,8 @@ Paired bootstrap 95\% intervals at 135k updates confirm positive margins on ever
     \midrule
     Bicubic & 25.89 / 0.1 & 25.75 / 0.1 & 36.74 / 0.1 & 34.58 / 0.1 \\
     Mobile RRN & 27.91 / 27.3 & 27.30 / 27.3 & 39.79 / 27.3 & 35.38 / 27.3 \\
-    Mobile RRN + reuse ($\tau=2$) & 27.93 / 8.7 & 27.40 / 7.0 & --- & 35.41 / 22.2 \\
-    Mobile RRN + reuse ($\tau=4$) & 27.91 / 3.3 & 27.38 / 3.3 & --- & --- \\
+    Mobile RRN + reuse (threshold 2) & 27.93 / 8.7 & 27.40 / 7.0 & --- & 35.41 / 22.2 \\
+    Mobile RRN + reuse (threshold 4) & 27.91 / 3.3 & 27.38 / 3.3 & --- & --- \\
     FRVSR~\citep{sajjadi2018frvsr} & 27.77 / 63.6 & 27.24 / 63.6 & 39.49 / 63.6 & 35.38 / 63.6 \\
     CDA-VSR~\citep{wang2026cdavsr} & --- & 27.40 / 78.7 & --- & 36.15 / 78.7 \\
     \midrule
@@ -360,25 +340,25 @@ Paired bootstrap 95\% intervals at 135k updates confirm positive margins on ever
 
 Table~\ref{tab:bigsets} and Figure~\ref{fig:bigsets} test whether these gains hold on 90 unseen clips across 23 security cameras and 50 speakers.
 
-On compressed \textbf{cctv-meva} (40 clips), DeltaSR-C (135k) ($\tau=2$, refresh off) reaches 27.62\,dB at 8.4\,G per frame---$9.4\times$ less compute than CDA-VSR (27.40\,dB at 78.7\,G per frame) and well above Mobile~RRN (27.30\,dB).
-In the paired comparison against CDA-VSR, using our tile-gated $\tau=2$ row (27.63\,dB at 9.7\,G per frame), DeltaSR-C wins on 39 of 40 clips with a camera-clustered bootstrap gain of $+0.23$ [$+0.16$, $+0.31$]\,dB.
-On clean \textbf{cctv-meva}, DeltaSR scores 28.18\,dB at 14.5\,G per frame (DeltaSR-C 28.15\,dB at 14.4\,G per frame) versus Mobile~RRN's 27.91\,dB at 27.3\,G per frame and FRVSR's 27.77\,dB at 63.6\,G per frame.
-However, when Mobile~RRN is paired with frame reuse ($\tau=4$), it holds 27.91\,dB at just 3.3\,G per frame on these very still scenes.
+On compressed \textbf{cctv-meva} (40 clips), DeltaSR-C (135k) ($\tau=2$, refresh off) reaches 27.62\,dB at 8.4\,\gframe{}versus 27.40\,dB at 78.7\,\gframe{} for CDA-VSR (11\% of the compute) and 27.30\,dB for Mobile~RRN.
+At this operating point, DeltaSR-C wins on 39 of 40 clips with a camera-clustered bootstrap gain of $+0.22$ [$+0.15$, $+0.31$]\,dB.
+On clean \textbf{cctv-meva}, DeltaSR scores 28.18\,dB at 14.5\,\gframe{} (DeltaSR-C 28.15\,dB at 14.4\,\gframe{}) versus Mobile~RRN's 27.91\,dB at 27.3\,\gframe{} and FRVSR's 27.77\,dB at 63.6\,\gframe{}.
+However, when Mobile~RRN is paired with frame reuse (threshold 4), it holds 27.91\,dB at just 3.3\,\gframe{} on these very still scenes.
 
-On compressed \textbf{webcams-vcd2} (50 clips), DeltaSR-C (135k) reaches 36.56\,dB at 24.2\,G per frame versus CDA-VSR's 36.15\,dB at 78.7\,G per frame ($3.3\times$ less compute), winning on 49 of 50 clips with a paired bootstrap gain of $+0.42$ [$+0.32$, $+0.52$]\,dB.
+On compressed \textbf{webcams-vcd2} (50 clips), DeltaSR-C (135k) reaches 36.56\,dB at 24.2\,\gframe{} versus CDA-VSR's 36.15\,dB at 78.7\,\gframe{} (31\% of the compute), winning on 49 of 50 clips with a paired bootstrap gain of $+0.42$ [$+0.32$, $+0.52$]\,dB.
 Mobile~RRN and FRVSR both score 35.38\,dB.
-On clean \textbf{webcams-vcd2}, where speakers gesture continuously across the frame, Mobile~RRN reaches 39.79\,dB at 27.3\,G per frame, whereas DeltaSR-C reaches 39.90\,dB at 49.2\,G per frame---more efficient per unit compute for Mobile~RRN on high-motion clean webcams.
+On clean \textbf{webcams-vcd2}, where speakers gesture continuously across the frame, Mobile~RRN reaches 39.79\,dB at 27.3\,\gframe{}, whereas DeltaSR-C reaches 39.90\,dB at 49.2\,\gframe{}. The additional 0.11\,dB costs 80\% more compute.
 
 \subsection{Online Alertness Tuning (\texorpdfstring{$\tau$}{tau} Sweep)}
 
-\begin{figure}[t]
+\begin{figure}[!t]
   \centering
-  \includeorplaceholder{figs/tau_trace.pdf}{\linewidth}{Quality and compute trace as tile threshold tau varies at run time without retraining.}
-  \caption{Compute per frame over time on the clean doorbell clip \emph{bear} and the call clip \emph{FourPeople} at $\tau=1$--4 (DeltaSR with still refresh). Cost stays low while the scene is still and rises only when something moves or when the still refresh rebuilds the memory; dashed lines show the constant per-frame cost of rival models.}
+  \includegraphics[width=\linewidth]{figs/tau_trace.pdf}
+  \caption{Compute per frame over time on the clean doorbell clip \emph{bear} and the call clip \emph{FourPeople} at $\tau\in\{1,2,3,4\}$ (DeltaSR with still refresh). Cost stays low while the scene is still and rises only when something moves or when the still refresh rebuilds the memory; dashed lines show the constant per-frame cost of rival models.}
   \label{fig:tau_trace}
 \end{figure}
 
-\begin{table}[t]
+\begin{table}[!t]
   \centering
   \caption{Online $\tau$ sweep on calls (6 clips) with a single set of weights: clean DeltaSR (with still refresh) and compressed H.264 CRF~23 DeltaSR-C (132.5k) (no refresh).}
   \label{tab:tau}
@@ -387,7 +367,7 @@ On clean \textbf{webcams-vcd2}, where speakers gesture continuously across the f
     \toprule
      & \multicolumn{2}{c}{Clean (DeltaSR)} & \multicolumn{2}{c}{H.264 (DeltaSR-C)} \\
     \cmidrule(lr){2-3} \cmidrule(lr){4-5}
-    $\tau$ & Y-PSNR & G/frame & Y-PSNR & G/frame \\
+    $\tau$ & Y-PSNR & \gframe{} & Y-PSNR & \gframe{} \\
     \midrule
     1 & 34.23 & 49.5 & --- & --- \\
     2 & 34.11 & 26.1 & 31.63 & 18.9 \\
@@ -400,26 +380,21 @@ On clean \textbf{webcams-vcd2}, where speakers gesture continuously across the f
 \end{table}
 
 Table~\ref{tab:tau} and Figure~\ref{fig:tau_trace} illustrate run-time alertness tuning on video calls.
-On clean calls, stepping $\tau$ from 1 to 8 cuts event compute by $2.9\times$ (from 49.5 to 17.0\,G per frame) while trading 0.83\,dB of Y-PSNR.
-On compressed calls, stepping $\tau$ from 2 to 6 cuts compute by 29\% (from 18.9 to 13.5\,G per frame) for a 0.09\,dB drop.
+On clean calls, stepping $\tau$ from 1 to 8 cuts event compute by $2.9\times$ (from 49.5 to 17.0\,\gframe{}) while trading 0.83\,dB of Y-PSNR.
+On compressed calls, stepping $\tau$ from 2 to 6 cuts compute by 29\% (from 18.9 to 13.5\,\gframe{}) for a 0.09\,dB drop.
 
-\subsection{Activity-Proportional Spike Demonstration}
-
-\begin{figure}[t]
+\begin{figure}[!t]
   \centering
-  \includeorplaceholder{figs/spike_demo.png}{\linewidth}{Per-frame event compute and spike activity map on a fixed doorbell clip as a bear walks through an empty scene.}
-  \caption{Per-frame activity on a fixed doorbell clip. Event compute stays near 5\,G per frame on the empty scene and rises to 13--70\,G per frame only while a bear walks through.}
-  \label{fig:spike_demo}
+  \includegraphics[width=\linewidth]{figs/bear_compute.pdf}
+  \caption{Event compute across the full \emph{bear} clip at $\tau=2$. The markers show the cold start and dense still refreshes.}
+  \label{fig:bear_compute}
 \end{figure}
 
-Figure~\ref{fig:spike_demo} shows per-frame event compute on a fixed doorbell clip.
-While the porch is empty, tile gating and charge neurons hold compute near $\sim$5\,G per frame.
-When a bear walks across the frame, compute rises dynamically to $\sim$13--70\,G per frame, concentrated on the moving region, and drops back as the scene empties.
-Per-frame spike counts from the demonstration script agree with the benchmark ledger within 0.05\%.
+In the full doorbell demonstration (Figure~\ref{fig:bear_compute}), event compute stays near 5\,\gframe{} between dense refreshes on the empty porch. Ordinary frames reach about 74\,\gframe{} during motion and return near 5\,\gframe{} as the scene empties.
 
 \subsection{Busy Compressed Video (CDA-VSR Protocol on REDS4)}
 
-\begin{table}[t]
+\begin{table}[!t]
   \centering
   \caption{REDS4 under CDA-VSR's compressed protocol (FFmpeg~4.3.8 \texttt{libx264} medium, 24\,fps, GOP~25, CRF~23 capped at 500\,kb/s, no crop; DeltaSR-C evaluated at 132.5k).}
   \label{tab:reds4_cda}
@@ -427,7 +402,7 @@ Per-frame spike counts from the demonstration script agree with the benchmark le
   \setlength{\tabcolsep}{4pt}
   \begin{tabular}{lccc}
     \toprule
-    Model & Y-PSNR & RGB-PSNR & G/frame \\
+    Model & Y-PSNR & RGB-PSNR & \gframe{} \\
     \midrule
     Bicubic & 26.71 & 25.08 & 0.1 \\
     Mobile RRN & 27.44 & 25.73 & 27.3 \\
@@ -443,29 +418,34 @@ Per-frame spike counts from the demonstration script agree with the benchmark le
 
 Table~\ref{tab:reds4_cda} reports results on busy, handheld-camera REDS4 under CDA-VSR's own bit-rate-capped protocol.
 Here, nearly every pixel moves on every frame, leaving little spatial sparsity to exploit.
-CDA-VSR leads at 26.55\,dB RGB-PSNR (28.17\,dB Y-PSNR) at 78.7\,G per frame, while DeltaSR-C (132.5k) scores 26.10\,dB RGB-PSNR (27.85\,dB Y-PSNR) at 71.1\,G per frame (spiking $\tau=2$) or 77.7\,G per frame (charge-only).
-DeltaSR without codec priors scores 25.85\,dB RGB-PSNR at 78.7\,G per frame.
+CDA-VSR leads at 26.55\,dB RGB-PSNR (28.17\,dB Y-PSNR) at 78.7\,\gframe{}, while DeltaSR-C (132.5k) scores 26.10\,dB RGB-PSNR (27.85\,dB Y-PSNR) at 71.1\,\gframe{} (spiking $\tau=2$) or 77.7\,\gframe{} (charge-only).
+DeltaSR without codec priors scores 25.85\,dB RGB-PSNR at 78.7\,\gframe{}.
 
 \section{Limitations}
 
-We state clearly where our method does not win or where measurements remain incomplete:
 \begin{enumerate}
-  \item \textbf{High-motion clean webcams.} On clean \texttt{webcams-vcd2} (50 clips with constant gesturing), Mobile~RRN achieves 39.79\,dB at 27.3\,G per frame, beating our DeltaSR-C's 39.90\,dB at 49.2\,G per frame in quality per unit compute.
-  \item \textbf{Ultra-low budgets on very still scenes.} When compute is tightly capped on nearly static scenes, Mobile~RRN with simple frame reuse is cheaper: on clean \texttt{cctv-meva}, it holds 27.91\,dB at 3.3\,G per frame versus our 28.18\,dB at 14.5\,G per frame.
-  \item \textbf{Busy compressed video.} On handheld REDS4 under CDA-VSR's protocol, CDA-VSR leads by 0.45\,dB RGB-PSNR (26.55 vs.\ 26.10\,dB) at comparable compute (78.7 vs.\ 71.1--77.7\,G per frame).
-  \item \textbf{Clean REDS4 ceiling.} DeltaSR reaches 30.31\,dB dense (30.30\,dB spiking) on clean REDS4, below TS-Mamba's 30.74\,dB live record ($\sim$112\,G per frame).
+  \item \textbf{High-motion clean webcams.} On clean \texttt{webcams-vcd2} (50 clips with constant gesturing), Mobile~RRN achieves 39.79\,dB at 27.3\,\gframe{}, beating our DeltaSR-C's 39.90\,dB at 49.2\,\gframe{} in quality per unit compute.
+  \item \textbf{Ultra-low budgets on very still scenes.} When compute is tightly capped on nearly static scenes, Mobile~RRN with simple frame reuse is cheaper: on clean \texttt{cctv-meva}, it holds 27.91\,dB at 3.3\,\gframe{} versus our 28.18\,dB at 14.5\,\gframe{}.
+  \item \textbf{Busy compressed video.} On handheld REDS4 under CDA-VSR's protocol, CDA-VSR leads by 0.45\,dB RGB-PSNR (26.55 vs.\ 26.10\,dB) at comparable compute (78.7 vs.\ 71.1--77.7\,\gframe{}).
+  \item \textbf{Clean REDS4 ceiling.} DeltaSR reaches 30.31\,dB dense (30.30\,dB spiking) on clean REDS4, below the 30.73\,dB at 112\,\gframe{} reported by TS-Mamba~\citep{tsmamba} for its main configuration.
   \item \textbf{Codec diversity and small original sets.} Training and most compressed tests use a single H.264 setting (CRF~23, GOP~30, no B-frames). The original calls and doorbells sets contain only 5--6 clips each, though MEVA (40 clips) and VCD2 (50 clips) corroborate the compressed gains.
-  \item \textbf{Hardware proxy.} Event compute is a measured multiply-add event count, not measured energy on neuromorphic or FPGA hardware. On a conventional GPU, DeltaSR executes densely at $\sim$112\,G per frame (21.5--23.2\,ms on an RTX 2080~Ti).
+  \item \textbf{Hardware proxy.} Event compute is a measured multiply-add event count, not measured energy on neuromorphic or FPGA hardware. On a conventional GPU, DeltaSR executes densely at $\sim$112\,\gframe{} (21.5--23.2\,ms on an RTX 2080~Ti).
 \end{enumerate}
 
 \section{Conclusion}
 
 Fixed-camera video streams spend most of their pixels on static backgrounds, yet conventional live VSR networks compute densely on every frame.
 By combining quantised charge neurons, run-time $4\times 4$ tile gating ($\tau$), a still-scene memory refresh, and H.264 decoder motion and residual priors, DeltaSR and DeltaSR-C scale compute with scene activity and tune quality against compute at run time with no retraining.
-Across five compressed fixed-camera benchmarks---including 40 MEVA security clips and 50 VCD2 webcam clips---DeltaSR-C outperforms CDA-VSR at one-third to one-ninth of its event compute while keeping clean-video quality intact.
+Across five compressed fixed-camera benchmarks---including 40 MEVA security clips and 50 VCD2 webcam clips---DeltaSR-C outperforms CDA-VSR at 11--33\% of its event compute, with comparable clean-video quality on the small fixed-camera sets.
 Validating these event-count savings as measured energy on event-driven silicon and extending training across broader bitrates and codecs remain direct next steps.
 
+\noindent\projectlinks\ are available online.
+
+\begingroup
+\small
+\setlength{\bibsep}{3pt}
 \bibliographystyle{plainnat}
 \bibliography{refs}
+\endgroup
 
 \end{document}

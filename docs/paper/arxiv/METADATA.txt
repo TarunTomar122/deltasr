@@ -1,0 +1,10 @@
+Title: DeltaSR: Spiking Video Upscaling with Online Alertness Tuning
+
+Abstract:
+Fixed-camera streams often have static backgrounds. Dense live video super-resolution (VSR) networks still process every pixel of every frame. We present DeltaSR, a 1.8 M-parameter causal spiking recurrent x4 upscaler (180 x 320 to 720 x 1280) built for event-driven execution. Learned per-channel thresholds control when quantised charge neurons transmit activation changes. A run-time alertness setting tau controls when 4 x 4 tiles reuse their previous output. Varying tau at inference trades quality for compute with no retraining: on clean video calls, event compute scales from 49.5 G/frame at 34.23 dB (tau=1) down to 17.0 G/frame at 33.40 dB (tau=8). To handle real-world compressed streams, we introduce DeltaSR-C, which replaces optical flow with H.264 decoder motion vectors and injects residual-magnitude, block-validity, and I-frame priors through zero-initialised 1 x 1 adapters. On five fixed-camera benchmarks with H.264 at constant rate factor 23, DeltaSR-C improves luma peak signal-to-noise ratio over CDA-VSR while using 11-33% of its event compute (78.7 billion multiply-adds per frame): 31.89 vs. 31.62 dB on calls (18.5 G/frame), 37.29 vs. 36.70 dB on doorbells (17.3 G/frame), 38.34 vs. 37.77 dB on webcams (25.9 G/frame), 27.62 vs. 27.40 dB on 40 MEVA security clips (8.4 G/frame), and 36.56 vs. 36.15 dB on 50 VCD2 webcam clips (24.2 G/frame). On a single RTX 2080 Ti, spiking DeltaSR runs at 21.5-23.2 ms mean latency. Dense or frame-reusing baselines retain an advantage on some high-motion and very low-budget inputs.
+
+Primary category: cs.CV
+Cross-lists: eess.IV, cs.NE, cs.LG
+Comments: 10 pages, 6 figures. Code and models: https://github.com/TarunTomar122/deltasr
+MSC classes:
+ACM classes:

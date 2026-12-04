@@ -1,5 +1,6 @@
 """Render the paper figures from measured benchmark and one-pager artifacts."""
 import csv
+from decimal import Decimal, ROUND_HALF_UP
 import json
 from pathlib import Path
 import re
@@ -18,7 +19,6 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 FIGS = ROOT / "docs/paper/figs"
-ONEPAGER = ROOT / "docs/onepager"
 SCENES = {
     "calls": "Calls", "webcams": "Webcams", "doorbells": "Doorbells",
     "reds-dev": "REDS dev", "cctv-meva": "MEVA CCTV", "webcams-vcd2": "VCD2 webcams",
@@ -163,8 +163,10 @@ def frontier(results, track, name):
         best_name = "Mobile RRN + reuse" if best["model"] == "mobile-rrn+reuse" else RIVALS[best["model"]][0]
         ax.set_title(title, loc="left", fontweight="bold", fontsize=8.5, pad=13)
         mine = max([star] + ([anchor] if track == "clean" and anchor else []), key=lambda r: r["y"])
-        ax.text(0, 1.03, f"us {mine['y']:.2f} dB @ {mine['g']:.0f} G · {'CDA-VSR' if cda else best_name} "
-                f"{best['y']:.2f} @ {best['g']:.0f} G", transform=ax.transAxes, fontsize=5.6, color=grey, va="bottom")
+        mine_psnr = Decimal(str(mine["y"])).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+        rival_psnr = Decimal(str(best["y"])).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+        ax.text(0, 1.03, f"us {mine_psnr} dB @ {mine['g']:.0f} G · {best_name} "
+                f"{rival_psnr} @ {best['g']:.0f} G", transform=ax.transAxes, fontsize=5.6, color=grey, va="bottom")
         ax.set_xscale("log")
         ax.set_xlim(2.5, 160)
         ax.set_xticks([3, 10, 30, 100])
@@ -244,7 +246,7 @@ def tau_trace():
     for ax, scene, clip in zip(axes, ("doorbells", "calls"), ("bear", "FourPeople"), strict=True):
         for threshold, color in enumerate((BASE, CODEC, REUSE, "#885599"), start=1):
             values = data["traces"][scene][clip][str(threshold)]["g"]
-            ax.plot(range(len(values)), values, color=color, lw=0.85, label=f"alertness τ{threshold}")
+            ax.plot(range(len(values)), values, color=color, lw=0.85, label=f"τ = {threshold}")
         for families, label, width in ((("mobile-rrn",), "Mobile RRN", 0.8),
                                        (("frvsr", "tecogan"), "FRVSR / TecoGAN", 0.8)):
             costs = {data[scene]["rivals"][m][1] for m in families}
@@ -264,10 +266,19 @@ def tau_trace():
     save(fig, "tau_trace")
 
 
-def spike_demo():
-    before, during = [plt.imread(ONEPAGER / f"demo/bear_{stage}.png") for stage in ("before", "during")]
-    assert before.shape == during.shape
-    plt.imsave(FIGS / "spike_demo.png", np.concatenate((before, during), axis=1), dpi=300)
+def bear_compute():
+    data = read("docs/onepager/demo/bear.json")
+    frames = data["frames"]
+    time = np.arange(len(frames)) / data["fps"]
+    work = np.array([frame["event_gmacs"] for frame in frames])
+    restarts = np.array([i == 0 or frame["refresh"] for i, frame in enumerate(frames)])
+    fig, ax = plt.subplots(figsize=(3.47, 1.85), layout="constrained")
+    ax.plot(time, np.where(restarts, np.nan, work), color=BASE, linewidth=1, label="Ordinary frame")
+    ax.scatter(time[restarts], work[restarts], color=CODEC, s=7, label="Start or refresh")
+    ax.set(xlabel="Time (s)", ylabel="Event G/frame", ylim=(0, 90))
+    ax.grid(axis="y")
+    ax.legend(frameon=False, loc="upper center", ncols=2, fontsize=6)
+    fig.savefig(FIGS / "bear_compute.pdf", metadata={"CreationDate": None})
 
 
 def architecture():
@@ -333,7 +344,7 @@ def main():
     frontier(results, "h264-crf23", "frontier_h264")
     paired = bigsets()
     tau_trace()
-    spike_demo()
+    bear_compute()
     architecture()
     (FIGS / "captions.md").write_text(f"""# Figure captions
 
@@ -341,7 +352,7 @@ def main():
 - **H.264 CRF 23 frontier.** Calls, webcams and doorbells use DeltaSR-C at 140k for alertness τ2 and at 132.5k for τ3/4/6, with decoder flow and still refresh off. REDS dev uses the available 132.5k τ2 row with still refresh. MEVA and VCD2 use the available 135k τ2 row with still refresh off. The line joins the alertness settings; the big dot is the final τ2 point. CDA-VSR is the dark dot, other live models are grey, and the line under each title compares our final point with CDA-VSR. Compute is on a log scale; bicubic lies below every panel.
 - **Larger sets.** Per-clip Δ Y-PSNR on CRF 23, sorted within each set. DeltaSR-C 135k (alertness τ2, spiking with tile gating, no still refresh) minus CDA-VSR, on identical frozen data. Diamonds and whiskers show clip-weighted means and 95% percentile intervals from 20,000 paired bootstrap draws, by camera on MEVA and by clip on VCD2. {paired}.
 - **Per-frame compute.** Clean bear (doorbells) and FourPeople (calls) traces for DeltaSR at alertness τ1–4, with still refresh. Horizontal lines show fixed per-frame work for Mobile RRN and the overlapping FRVSR and TecoGAN counts.
-- **Spike demonstration.** The original one-pager frames before and during the bear’s passage, shown left to right. See the bear source rights note in the release manifest.
+- **Bear compute.** Per-frame event compute over the full doorbell demonstration at alertness 2. Markers distinguish the cold start and still refreshes.
 - **Architecture.** Encoder features and aligned recurrent reads feed the 12-block reconstruction trunk. Two pixel-shuffle stages and a bicubic skip produce the 4× frame. The tile gate reuses state and output on inactive tiles, while still refresh rebuilds recurrent state. Codec MVs substitute for SPyNet, and decoder maps condition alignment and reconstruction. I-frames reset codec-mode recurrence.
 """)
 

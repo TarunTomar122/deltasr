@@ -10,3 +10,7 @@ __pycache__/
 /docs/paper/*.log
 /docs/paper/*.out
 /docs/paper/*.synctex.gz
+/docs/paper/arxiv/*
+!/docs/paper/arxiv/deltasr-arxiv.zip
+!/docs/paper/arxiv/METADATA.txt
+!/docs/paper/arxiv/main.pdf
