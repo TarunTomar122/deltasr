@@ -1,0 +1,106 @@
+<!doctype html><html><head><meta charset="utf-8"></head><body><style>
+.wrap{display:flex;flex-direction:column;gap:22px;font-family:var(--font-sans)}
+h3{margin:0 0 2px;font-size:15px;color:var(--foreground)} p{margin:0 0 6px;font-size:12px;color:var(--muted-foreground)}
+.lg{display:flex;gap:14px;font-size:12px;color:var(--muted-foreground);flex-wrap:wrap;margin-bottom:4px} .lg span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px;background:var(--c);border-radius:var(--r)}
+</style>
+<div class="wrap">
+<div><h3>Still video (6 video-call clips): our quality vs compute</h3>
+<p>Spiking v4, threshold τ swept 0.5 → 6. Compute = spiking work share × 112 G (flow ~5 G excluded). Dense rivals spend their full cost every frame.</p>
+<div class="lg"><span style="--c:var(--chart-1);--r:50%">ours, spiking (each dot = one τ)</span><span style="--c:var(--chart-2);--r:0">ours, dense (no skipping)</span></div>
+<svg viewBox="0 0 680 380" width="100%" height="380" role="img">
+<line x1="56" x2="664" y1="332.0" y2="332.0" stroke="var(--border)" stroke-width="1"/>
+<text x="50" y="336.0" text-anchor="end" font-size="11" fill="var(--muted-foreground)">30.0</text>
+<line x1="56" x2="664" y1="269.6" y2="269.6" stroke="var(--border)" stroke-width="1"/>
+<text x="50" y="273.6" text-anchor="end" font-size="11" fill="var(--muted-foreground)">30.9</text>
+<line x1="56" x2="664" y1="207.2" y2="207.2" stroke="var(--border)" stroke-width="1"/>
+<text x="50" y="211.2" text-anchor="end" font-size="11" fill="var(--muted-foreground)">31.8</text>
+<line x1="56" x2="664" y1="144.8" y2="144.8" stroke="var(--border)" stroke-width="1"/>
+<text x="50" y="148.8" text-anchor="end" font-size="11" fill="var(--muted-foreground)">32.7</text>
+<line x1="56" x2="664" y1="82.4" y2="82.4" stroke="var(--border)" stroke-width="1"/>
+<text x="50" y="86.4" text-anchor="end" font-size="11" fill="var(--muted-foreground)">33.6</text>
+<line x1="56" x2="664" y1="20.0" y2="20.0" stroke="var(--border)" stroke-width="1"/>
+<text x="50" y="24.0" text-anchor="end" font-size="11" fill="var(--muted-foreground)">34.5</text>
+<text x="56.0" y="348" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">0</text>
+<text x="157.3" y="348" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">22</text>
+<text x="258.7" y="348" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">43</text>
+<text x="360.0" y="348" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">65</text>
+<text x="461.3" y="348" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">87</text>
+<text x="562.7" y="348" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">108</text>
+<text x="664.0" y="348" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">130</text>
+<text x="360.0" y="372" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">compute per frame on event-driven hardware (G MACs)</text>
+<text transform="translate(14,176.0) rotate(-90)" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">Y-PSNR on video-call clips (dB)</text>
+<path d="M105.3,93.0 L117.2,70.1 L126.6,57.4 L143.4,57.9 L162.3,78.4 L255.5,170.8 L315.5,218.9" fill="none" stroke="var(--chart-1)" stroke-width="2"/>
+<circle cx="105.3" cy="93.0" r="5" fill="var(--chart-1)" stroke="var(--background)" stroke-width="2"><title>threshold 6: 11 G, 33.45 dB</title></circle>
+<text x="112.3" y="86.0" font-size="10" fill="var(--muted-foreground)">τ 6</text>
+<circle cx="117.2" cy="70.1" r="5" fill="var(--chart-1)" stroke="var(--background)" stroke-width="2"><title>threshold 4: 13 G, 33.78 dB</title></circle>
+<text x="98.2" y="57.1" font-size="10" fill="var(--muted-foreground)">τ 4</text>
+<circle cx="126.6" cy="57.4" r="5" fill="var(--chart-1)" stroke="var(--background)" stroke-width="2"><title>threshold 3: 15 G, 33.96 dB</title></circle>
+<text x="127.6" y="46.4" font-size="10" fill="var(--muted-foreground)">τ 3</text>
+<circle cx="143.4" cy="57.9" r="5" fill="var(--chart-1)" stroke="var(--background)" stroke-width="2"><title>threshold 2: 19 G, 33.95 dB</title></circle>
+<text x="150.4" y="50.9" font-size="10" fill="var(--muted-foreground)">τ 2</text>
+<circle cx="162.3" cy="78.4" r="5" fill="var(--chart-1)" stroke="var(--background)" stroke-width="2"><title>threshold 1.5: 23 G, 33.66 dB</title></circle>
+<text x="169.3" y="71.4" font-size="10" fill="var(--muted-foreground)">τ 1.5</text>
+<circle cx="255.5" cy="170.8" r="5" fill="var(--chart-1)" stroke="var(--background)" stroke-width="2"><title>threshold 1: 43 G, 32.33 dB</title></circle>
+<text x="262.5" y="163.8" font-size="10" fill="var(--muted-foreground)">τ 1</text>
+<circle cx="315.5" cy="218.9" r="5" fill="var(--chart-1)" stroke="var(--background)" stroke-width="2"><title>threshold 0.5: 55 G, 31.63 dB</title></circle>
+<text x="322.5" y="211.9" font-size="10" fill="var(--muted-foreground)">τ 0.5</text>
+<rect x="574.8" y="260.7" width="10" height="10" fill="var(--chart-2)" stroke="var(--background)" stroke-width="2"><title>ours dense (no spiking): 112 G, 30.96 dB</title></rect>
+<text x="571.8" y="283.7" text-anchor="end" font-size="11" fill="var(--foreground)">ours, dense 112 G</text>
+</svg></div>
+<div><h3>Busy video (REDS4): live-model leaderboard</h3>
+<p>Published REDS4 ×4 numbers for live (causal) models vs our measured REDS4 score. Rivals' compute is their full dense cost.</p>
+<div class="lg"><span style="--c:var(--chart-3);--r:50%">published live models</span><span style="--c:var(--chart-2);--r:0">ours, dense</span><span style="--c:var(--chart-1);--r:0">ours, spiking</span></div>
+<svg viewBox="0 0 680 380" width="100%" height="380" role="img">
+<line x1="56" x2="664" y1="332.0" y2="332.0" stroke="var(--border)" stroke-width="1"/>
+<text x="50" y="336.0" text-anchor="end" font-size="11" fill="var(--muted-foreground)">30.1</text>
+<line x1="56" x2="664" y1="269.6" y2="269.6" stroke="var(--border)" stroke-width="1"/>
+<text x="50" y="273.6" text-anchor="end" font-size="11" fill="var(--muted-foreground)">30.2</text>
+<line x1="56" x2="664" y1="207.2" y2="207.2" stroke="var(--border)" stroke-width="1"/>
+<text x="50" y="211.2" text-anchor="end" font-size="11" fill="var(--muted-foreground)">30.4</text>
+<line x1="56" x2="664" y1="144.8" y2="144.8" stroke="var(--border)" stroke-width="1"/>
+<text x="50" y="148.8" text-anchor="end" font-size="11" fill="var(--muted-foreground)">30.6</text>
+<line x1="56" x2="664" y1="82.4" y2="82.4" stroke="var(--border)" stroke-width="1"/>
+<text x="50" y="86.4" text-anchor="end" font-size="11" fill="var(--muted-foreground)">30.7</text>
+<line x1="56" x2="664" y1="20.0" y2="20.0" stroke="var(--border)" stroke-width="1"/>
+<text x="50" y="24.0" text-anchor="end" font-size="11" fill="var(--muted-foreground)">30.9</text>
+<text x="56.0" y="348" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">50</text>
+<text x="157.3" y="348" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">82</text>
+<text x="258.7" y="348" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">113</text>
+<text x="360.0" y="348" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">145</text>
+<text x="461.3" y="348" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">177</text>
+<text x="562.7" y="348" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">208</text>
+<text x="664.0" y="348" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">240</text>
+<text x="360.0" y="372" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">compute per frame (G MACs; ours spiking = event-driven)</text>
+<text transform="translate(14,176.0) rotate(-90)" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">REDS4 PSNR, RGB (dB)</text>
+<circle cx="254.4" cy="69.9" r="5" fill="var(--chart-3)" stroke="var(--background)" stroke-width="2"><title>TS-Mamba: 112 G, 30.73 dB</title></circle>
+<text x="201.4" y="61.9" font-size="10" fill="var(--muted-foreground)">TS-Mamba</text>
+<circle cx="289.6" cy="65.8" r="5" fill="var(--chart-3)" stroke="var(--background)" stroke-width="2"><title>TS-Mamba (larger): 123 G, 30.74 dB</title></circle>
+<text x="296.6" y="51.8" font-size="10" fill="var(--muted-foreground)">TS-Mamba (larger)</text>
+<circle cx="168.0" cy="157.3" r="5" fill="var(--chart-3)" stroke="var(--background)" stroke-width="2"><title>TS-Mamba (85 G): 85 G, 30.52 dB</title></circle>
+<text x="175.0" y="149.3" font-size="10" fill="var(--muted-foreground)">TS-Mamba (85 G)</text>
+<circle cx="164.8" cy="186.4" r="5" fill="var(--chart-3)" stroke="var(--background)" stroke-width="2"><title>TS-Mamba (84 G): 84 G, 30.45 dB</title></circle>
+<text x="171.8" y="178.4" font-size="10" fill="var(--muted-foreground)">TS-Mamba (84 G)</text>
+<circle cx="363.2" cy="78.2" r="5" fill="var(--chart-3)" stroke="var(--background)" stroke-width="2"><title>FDAN: 146 G, 30.71 dB</title></circle>
+<text x="370.2" y="84.2" font-size="10" fill="var(--muted-foreground)">FDAN</text>
+<circle cx="360.0" cy="86.6" r="5" fill="var(--chart-3)" stroke="var(--background)" stroke-width="2"><title>KSNet-uni: 145 G, 30.69 dB</title></circle>
+<text x="367.0" y="110.6" font-size="10" fill="var(--muted-foreground)">KSNet-uni</text>
+<circle cx="459.2" cy="94.9" r="5" fill="var(--chart-3)" stroke="var(--background)" stroke-width="2"><title>TMP: 176 G, 30.67 dB</title></circle>
+<text x="466.2" y="86.9" font-size="10" fill="var(--muted-foreground)">TMP</text>
+<circle cx="331.2" cy="107.4" r="5" fill="var(--chart-3)" stroke="var(--background)" stroke-width="2"><title>VSRM fwd: 136 G, 30.64 dB</title></circle>
+<text x="288.2" y="95.4" font-size="10" fill="var(--muted-foreground)">VSRM fwd</text>
+<circle cx="424.0" cy="128.2" r="5" fill="var(--chart-3)" stroke="var(--background)" stroke-width="2"><title>DAP-128: 165 G, 30.59 dB</title></circle>
+<text x="431.0" y="120.2" font-size="10" fill="var(--muted-foreground)">DAP-128</text>
+<circle cx="363.2" cy="190.6" r="5" fill="var(--chart-3)" stroke="var(--background)" stroke-width="2"><title>BasicVSR++ fwd: 146 G, 30.44 dB</title></circle>
+<text x="370.2" y="206.6" font-size="10" fill="var(--muted-foreground)">BasicVSR++ fwd</text>
+<circle cx="127.0" cy="261.3" r="5" fill="var(--chart-3)" stroke="var(--background)" stroke-width="2"><title>RSCL-uni: 72.2 G, 30.27 dB</title></circle>
+<text x="112" y="252" font-size="10" fill="var(--muted-foreground)">RSCL-uni</text>
+<circle cx="100.5" cy="273.8" r="5" fill="var(--chart-3)" stroke="var(--background)" stroke-width="2"><title>SSL-uni: 63.9 G, 30.24 dB</title></circle>
+<text x="64" y="292" font-size="10" fill="var(--muted-foreground)">SSL-uni</text>
+<circle cx="625.6" cy="82.4" r="5" fill="var(--chart-3)" stroke="var(--background)" stroke-width="2"><title>BasicVSR-uni: 228 G, 30.70 dB</title></circle>
+<text x="632.6" y="74.4" font-size="10" fill="var(--muted-foreground)">BasicVSR-uni</text>
+<rect x="249.4" y="239.2" width="10" height="10" fill="var(--chart-2)" stroke="var(--background)" stroke-width="2"><title>Ours dense: 112 G, 30.311 dB</title></rect>
+<text x="261.4" y="236.2" font-size="10" fill="var(--foreground)">Ours dense</text>
+<rect x="153.4" y="245.5" width="10" height="10" fill="var(--chart-1)" stroke="var(--background)" stroke-width="2"><title>Ours spiking: 82 G, 30.296 dB</title></rect>
+<text x="87.4" y="232.5" font-size="10" fill="var(--foreground)">Ours spiking</text>
+</svg></div>
+</div></body></html>

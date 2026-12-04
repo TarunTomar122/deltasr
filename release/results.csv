@@ -1,0 +1,211 @@
+track,scene,model,setting,y,rgb,g,clips,file
+clean,calls,bicubic,released weights,30.58,29.204,0.06,6,runs/bench_scenes/calls/bicubic.json
+clean,calls,mobile-rrn,released weights,33.545,32.097,27.28,6,runs/bench_scenes/calls/mobile-rrn.json
+clean,calls,frvsr,released weights,33.542,32.093,63.61,6,runs/bench_scenes/calls/frvsr.json
+clean,calls,tecogan,released weights,32.95,31.47,63.61,6,runs/bench_scenes/calls/tecogan.json
+clean,calls,edsr,released weights,34.102,32.63,114.24,6,runs/bench_scenes/calls/edsr.json
+clean,calls,mobile-rrn+reuse,reuse-tau0-r30,33.548,32.1,27.02,6,runs/bench_scenes/calls/mobile-rrn-reuse-tau0-r30.json
+clean,calls,mobile-rrn+reuse,reuse-tau1-r30,33.578,32.068,27.01,6,runs/bench_scenes/calls/mobile-rrn-reuse-tau1-r30.json
+clean,calls,mobile-rrn+reuse,reuse-tau2-r30,33.527,31.976,22.42,6,runs/bench_scenes/calls/mobile-rrn-reuse-tau2-r30.json
+clean,calls,mobile-rrn+reuse,reuse-tau3-r30,33.39,31.837,19.1,6,runs/bench_scenes/calls/mobile-rrn-reuse-tau3-r30.json
+clean,calls,mobile-rrn+reuse,reuse-tau4-r30,33.214,31.662,17.22,6,runs/bench_scenes/calls/mobile-rrn-reuse-tau4-r30.json
+clean,calls,mobile-rrn+reuse,reuse-tau8-r30,32.361,30.823,13.84,6,runs/bench_scenes/calls/mobile-rrn-reuse-tau8-r30.json
+clean,calls,v4 (base),tau1 + still refresh,34.228,32.73,49.49,6,runs/still-refresh2/refresh16-frac0.5/calls/v4-spk-tau1-refresh16-frac0.5.json
+clean,calls,v4 (base),tau2 + still refresh,34.11,32.549,26.09,6,runs/still-refresh2/tau2-r16f05/calls/v4-spk-tau2-refresh16-frac0.5.json
+clean,calls,v4 (base),tau3 + still refresh,34.01,32.445,22.84,6,runs/still-refresh2/tau3-r16f05/calls/v4-spk-tau3-refresh16-frac0.5.json
+clean,calls,v4 (base),tau4 + still refresh,33.907,32.342,20.99,6,runs/still-refresh2/tau4-r16f05/calls/v4-spk-tau4-refresh16-frac0.5.json
+clean,calls,v4 (base),tau6 + still refresh,33.671,32.11,18.61,6,runs/still-refresh2/tau6-r16f05/calls/v4-spk-tau6-refresh16-frac0.5.json
+clean,calls,v4 (base),tau8 + still refresh,33.396,31.842,17.02,6,runs/still-refresh2/tau8-r16f05/calls/v4-spk-tau8-refresh16-frac0.5.json
+clean,calls,v4-codec@132500,tau2 + still refresh,34.128,32.566,25.89,6,runs/ft-eval/codec-nc-132500/calls/v4-spk-tau2-refresh16-frac0.5.json
+clean,calls,v4-codec@135000,tau2 + still refresh,34.118,32.555,26.03,6,runs/ft-eval/codec-nc-135000/calls/v4-spk-tau2-refresh16-frac0.5.json
+clean,calls,v4-codec@137500,tau2 + still refresh,34.151,32.585,25.62,6,runs/ft-eval/codec-nc-137500/calls/v4-spk-tau2-refresh16-frac0.5.json
+clean,calls,v4-codec@140000,tau2 + still refresh,34.13,32.564,25.55,6,runs/ft-eval/codec-nc-140000/calls/v4-spk-tau2-refresh16-frac0.5.json
+h264-crf23,calls,bicubic,released weights,29.781,27.952,0.06,6,runs/bench_scenes/calls-crf23/bicubic.json
+h264-crf23,calls,mobile-rrn,released weights,30.963,28.922,27.28,6,runs/bench_scenes/calls-crf23/mobile-rrn.json
+h264-crf23,calls,frvsr,released weights,31.067,28.999,63.61,6,runs/bench_scenes/calls-crf23/frvsr.json
+h264-crf23,calls,tecogan,released weights,30.196,28.212,63.61,6,runs/bench_scenes/calls-crf23/tecogan.json
+h264-crf23,calls,cda-vsr,released weights,31.615,29.691,78.66,6,runs/bench_scenes/calls-crf23/cda-vsr.json
+h264-crf23,calls,edsr,released weights,31.102,29.019,114.24,6,runs/bench_scenes/calls-crf23/edsr.json
+h264-crf23,calls,mobile-rrn+reuse,reuse-tau0-r30,31.15,29.076,23.05,6,runs/bench_scenes/calls-crf23/mobile-rrn-reuse-tau0-r30.json
+h264-crf23,calls,mobile-rrn+reuse,reuse-tau1-r30,31.155,29.08,20.85,6,runs/bench_scenes/calls-crf23/mobile-rrn-reuse-tau1-r30.json
+h264-crf23,calls,mobile-rrn+reuse,reuse-tau2-r30,31.145,29.072,17.14,6,runs/bench_scenes/calls-crf23/mobile-rrn-reuse-tau2-r30.json
+h264-crf23,calls,mobile-rrn+reuse,reuse-tau3-r30,31.114,29.045,16.12,6,runs/bench_scenes/calls-crf23/mobile-rrn-reuse-tau3-r30.json
+h264-crf23,calls,mobile-rrn+reuse,reuse-tau4-r30,31.067,29.004,15.46,6,runs/bench_scenes/calls-crf23/mobile-rrn-reuse-tau4-r30.json
+h264-crf23,calls,mobile-rrn+reuse,reuse-tau8-r30,30.698,28.683,12.92,6,runs/bench_scenes/calls-crf23/mobile-rrn-reuse-tau8-r30.json
+h264-crf23,calls,v4-codec@132500,"tau2, codec flow, no still refresh",31.631,29.522,18.94,6,runs/ft-eval/codec-nc-132500-norefresh/calls-crf23/v4-spk-tau2-codec.json
+h264-crf23,calls,v4-codec@132500,"tau3, codec flow, no still refresh",31.622,29.514,17.2,6,runs/ft-eval/codec-nc-132500-norefresh/calls-crf23/v4-spk-tau3-codec.json
+h264-crf23,calls,v4-codec@132500,"tau4, codec flow, no still refresh",31.604,29.499,15.79,6,runs/ft-eval/codec-nc-132500-norefresh/calls-crf23/v4-spk-tau4-codec.json
+h264-crf23,calls,v4-codec@132500,"tau6, codec flow, no still refresh",31.538,29.443,13.46,6,runs/ft-eval/codec-nc-132500-norefresh/calls-crf23/v4-spk-tau6-codec.json
+h264-crf23,calls,v4-codec@135000,"tau2, codec flow, no still refresh",31.808,29.68,19.04,6,runs/ft-eval/codec-nc-135000-norefresh/calls-crf23/v4-spk-tau2-codec.json
+h264-crf23,calls,v4-codec@137500,"tau2, codec flow, no still refresh",31.866,29.747,18.69,6,runs/ft-eval/codec-nc-137500-norefresh/calls-crf23/v4-spk-tau2-codec.json
+h264-crf23,calls,v4-codec@140000,"tau2, codec flow, no still refresh",31.887,29.8,18.45,6,runs/ft-eval/codec-nc-140000-norefresh/calls-crf23/v4-spk-tau2-codec.json
+h264-crf23,calls,v4 (base),tau2 + still refresh,31.077,29.02,24.22,6,runs/still-refresh2/crf23-tau2-r16f05/calls-crf23/v4-spk-tau2-refresh16-frac0.5.json
+clean,webcams,bicubic,released weights,37.934,36.357,0.06,6,runs/bench_scenes/webcams/bicubic.json
+clean,webcams,mobile-rrn,released weights,41.727,39.937,27.28,6,runs/bench_scenes/webcams/mobile-rrn.json
+clean,webcams,frvsr,released weights,42.023,40.177,63.61,6,runs/bench_scenes/webcams/frvsr.json
+clean,webcams,tecogan,released weights,40.927,39.008,63.61,6,runs/bench_scenes/webcams/tecogan.json
+clean,webcams,edsr,released weights,41.841,40.024,114.24,6,runs/bench_scenes/webcams/edsr.json
+clean,webcams,mobile-rrn+reuse,reuse-tau0-r30,41.736,39.945,27.26,6,runs/bench_scenes/webcams/mobile-rrn-reuse-tau0-r30.json
+clean,webcams,mobile-rrn+reuse,reuse-tau1-r30,41.55,39.628,25.52,6,runs/bench_scenes/webcams/mobile-rrn-reuse-tau1-r30.json
+clean,webcams,mobile-rrn+reuse,reuse-tau2-r30,40.957,38.747,24.19,6,runs/bench_scenes/webcams/mobile-rrn-reuse-tau2-r30.json
+clean,webcams,mobile-rrn+reuse,reuse-tau3-r30,40.248,37.894,21.62,6,runs/bench_scenes/webcams/mobile-rrn-reuse-tau3-r30.json
+clean,webcams,mobile-rrn+reuse,reuse-tau4-r30,39.496,37.118,19.32,6,runs/bench_scenes/webcams/mobile-rrn-reuse-tau4-r30.json
+clean,webcams,mobile-rrn+reuse,reuse-tau8-r30,36.94,34.73,14.07,6,runs/bench_scenes/webcams/mobile-rrn-reuse-tau8-r30.json
+clean,webcams,v4 (base),tau1 + still refresh,42.616,40.655,44.44,6,runs/still-refresh2/refresh16-frac0.5/webcams/v4-spk-tau1-refresh16-frac0.5.json
+clean,webcams,v4 (base),tau2 + still refresh,42.279,40.086,33.03,6,runs/still-refresh2/tau2-r16f05/webcams/v4-spk-tau2-refresh16-frac0.5.json
+clean,webcams,v4 (base),tau3 + still refresh,41.683,39.28,26.54,6,runs/still-refresh2/tau3-r16f05/webcams/v4-spk-tau3-refresh16-frac0.5.json
+clean,webcams,v4 (base),tau4 + still refresh,41.003,38.516,22.51,6,runs/still-refresh2/tau4-r16f05/webcams/v4-spk-tau4-refresh16-frac0.5.json
+clean,webcams,v4 (base),tau6 + still refresh,39.648,37.198,17.86,6,runs/still-refresh2/tau6-r16f05/webcams/v4-spk-tau6-refresh16-frac0.5.json
+clean,webcams,v4-codec@132500,tau2 + still refresh,42.29,40.09,32.56,6,runs/ft-eval/codec-nc-132500/webcams/v4-spk-tau2-refresh16-frac0.5.json
+clean,webcams,v4-codec@135000,tau2 + still refresh,42.283,40.089,32.82,6,runs/ft-eval/codec-nc-135000/webcams/v4-spk-tau2-refresh16-frac0.5.json
+clean,webcams,v4-codec@137500,tau2 + still refresh,42.392,40.181,32.09,6,runs/ft-eval/codec-nc-137500/webcams/v4-spk-tau2-refresh16-frac0.5.json
+clean,webcams,v4-codec@140000,tau2 + still refresh,42.406,40.189,32.1,6,runs/ft-eval/codec-nc-140000/webcams/v4-spk-tau2-refresh16-frac0.5.json
+h264-crf23,webcams,bicubic,released weights,35.853,33.451,0.06,6,runs/bench_scenes/webcams-crf23/bicubic.json
+h264-crf23,webcams,mobile-rrn,released weights,36.89,34.248,27.28,6,runs/bench_scenes/webcams-crf23/mobile-rrn.json
+h264-crf23,webcams,frvsr,released weights,36.873,34.227,63.61,6,runs/bench_scenes/webcams-crf23/frvsr.json
+h264-crf23,webcams,tecogan,released weights,36.143,33.607,63.61,6,runs/bench_scenes/webcams-crf23/tecogan.json
+h264-crf23,webcams,cda-vsr,released weights,37.768,35.106,78.66,6,runs/bench_scenes/webcams-crf23/cda-vsr.json
+h264-crf23,webcams,edsr,released weights,36.836,34.187,114.24,6,runs/bench_scenes/webcams-crf23/edsr.json
+h264-crf23,webcams,mobile-rrn+reuse,reuse-tau0-r30,36.927,34.275,26.35,6,runs/bench_scenes/webcams-crf23/mobile-rrn-reuse-tau0-r30.json
+h264-crf23,webcams,mobile-rrn+reuse,reuse-tau1-r30,36.893,34.239,25.99,6,runs/bench_scenes/webcams-crf23/mobile-rrn-reuse-tau1-r30.json
+h264-crf23,webcams,mobile-rrn+reuse,reuse-tau2-r30,36.747,34.112,24.13,6,runs/bench_scenes/webcams-crf23/mobile-rrn-reuse-tau2-r30.json
+h264-crf23,webcams,mobile-rrn+reuse,reuse-tau3-r30,36.552,33.948,21.11,6,runs/bench_scenes/webcams-crf23/mobile-rrn-reuse-tau3-r30.json
+h264-crf23,webcams,mobile-rrn+reuse,reuse-tau4-r30,36.296,33.74,18.56,6,runs/bench_scenes/webcams-crf23/mobile-rrn-reuse-tau4-r30.json
+h264-crf23,webcams,mobile-rrn+reuse,reuse-tau8-r30,35.097,32.746,13.92,6,runs/bench_scenes/webcams-crf23/mobile-rrn-reuse-tau8-r30.json
+h264-crf23,webcams,v4-codec@132500,"tau2, codec flow, no still refresh",37.91,34.99,26.69,6,runs/ft-eval/codec-nc-132500-norefresh/webcams-crf23/v4-spk-tau2-codec.json
+h264-crf23,webcams,v4-codec@132500,"tau3, codec flow, no still refresh",37.789,34.881,21.53,6,runs/ft-eval/codec-nc-132500-norefresh/webcams-crf23/v4-spk-tau3-codec.json
+h264-crf23,webcams,v4-codec@132500,"tau4, codec flow, no still refresh",37.62,34.745,18.16,6,runs/ft-eval/codec-nc-132500-norefresh/webcams-crf23/v4-spk-tau4-codec.json
+h264-crf23,webcams,v4-codec@132500,"tau6, codec flow, no still refresh",37.17,34.4,14.03,6,runs/ft-eval/codec-nc-132500-norefresh/webcams-crf23/v4-spk-tau6-codec.json
+h264-crf23,webcams,v4-codec@135000,"tau2, codec flow, no still refresh",38.233,35.216,26.93,6,runs/ft-eval/codec-nc-135000-norefresh/webcams-crf23/v4-spk-tau2-codec.json
+h264-crf23,webcams,v4-codec@137500,"tau2, codec flow, no still refresh",38.299,35.294,26.27,6,runs/ft-eval/codec-nc-137500-norefresh/webcams-crf23/v4-spk-tau2-codec.json
+h264-crf23,webcams,v4-codec@140000,"tau2, codec flow, no still refresh",38.341,35.378,25.85,6,runs/ft-eval/codec-nc-140000-norefresh/webcams-crf23/v4-spk-tau2-codec.json
+h264-crf23,webcams,v4 (base),tau2 + still refresh,36.769,34.134,31.45,6,runs/still-refresh2/crf23-tau2-r16f05/webcams-crf23/v4-spk-tau2-refresh16-frac0.5.json
+clean,doorbells,bicubic,released weights,37.302,35.851,0.06,5,runs/bench_scenes/doorbells/bicubic.json
+clean,doorbells,mobile-rrn,released weights,39.764,38.268,27.28,5,runs/bench_scenes/doorbells/mobile-rrn.json
+clean,doorbells,frvsr,released weights,40.631,39.068,63.61,5,runs/bench_scenes/doorbells/frvsr.json
+clean,doorbells,tecogan,released weights,39.443,37.81,63.61,5,runs/bench_scenes/doorbells/tecogan.json
+clean,doorbells,edsr,released weights,40.868,39.279,114.24,5,runs/bench_scenes/doorbells/edsr.json
+clean,doorbells,mobile-rrn+reuse,reuse-tau0-r30,39.84,38.341,22.32,5,runs/bench_scenes/doorbells/mobile-rrn-reuse-tau0-r30.json
+clean,doorbells,mobile-rrn+reuse,reuse-tau1-r30,39.842,38.3,18.87,5,runs/bench_scenes/doorbells/mobile-rrn-reuse-tau1-r30.json
+clean,doorbells,mobile-rrn+reuse,reuse-tau2-r30,39.519,37.914,13.46,5,runs/bench_scenes/doorbells/mobile-rrn-reuse-tau2-r30.json
+clean,doorbells,mobile-rrn+reuse,reuse-tau3-r30,39.144,37.508,10.79,5,runs/bench_scenes/doorbells/mobile-rrn-reuse-tau3-r30.json
+clean,doorbells,mobile-rrn+reuse,reuse-tau4-r30,38.754,37.113,9.72,5,runs/bench_scenes/doorbells/mobile-rrn-reuse-tau4-r30.json
+clean,doorbells,mobile-rrn+reuse,reuse-tau8-r30,37.44,35.816,8.16,5,runs/bench_scenes/doorbells/mobile-rrn-reuse-tau8-r30.json
+clean,doorbells,v4 (base),tau1 + still refresh,40.49,38.933,26.92,5,runs/still-refresh2/refresh16-frac0.5/doorbells/v4-spk-tau1-refresh16-frac0.5.json
+clean,doorbells,v4 (base),tau2 + still refresh,40.317,38.684,20.55,5,runs/still-refresh2/tau2-r16f05/doorbells/v4-spk-tau2-refresh16-frac0.5.json
+clean,doorbells,v4 (base),tau3 + still refresh,40.004,38.302,18.34,5,runs/still-refresh2/tau3-r16f05/doorbells/v4-spk-tau3-refresh16-frac0.5.json
+clean,doorbells,v4 (base),tau4 + still refresh,39.694,37.958,17.17,5,runs/still-refresh2/tau4-r16f05/doorbells/v4-spk-tau4-refresh16-frac0.5.json
+clean,doorbells,v4 (base),tau6 + still refresh,39.07,37.322,15.62,5,runs/still-refresh2/tau6-r16f05/doorbells/v4-spk-tau6-refresh16-frac0.5.json
+clean,doorbells,v4-codec@132500,tau2 + still refresh,40.197,38.577,20.24,5,runs/ft-eval/codec-nc-132500/doorbells/v4-spk-tau2-refresh16-frac0.5.json
+clean,doorbells,v4-codec@135000,tau2 + still refresh,40.311,38.677,20.51,5,runs/ft-eval/codec-nc-135000/doorbells/v4-spk-tau2-refresh16-frac0.5.json
+clean,doorbells,v4-codec@137500,tau2 + still refresh,40.349,38.707,19.96,5,runs/ft-eval/codec-nc-137500/doorbells/v4-spk-tau2-refresh16-frac0.5.json
+clean,doorbells,v4-codec@140000,tau2 + still refresh,40.366,38.719,19.9,5,runs/ft-eval/codec-nc-140000/doorbells/v4-spk-tau2-refresh16-frac0.5.json
+h264-crf23,doorbells,bicubic,released weights,35.07,33.253,0.06,5,runs/bench_scenes/doorbells-crf23/bicubic.json
+h264-crf23,doorbells,mobile-rrn,released weights,36.184,34.265,27.28,5,runs/bench_scenes/doorbells-crf23/mobile-rrn.json
+h264-crf23,doorbells,frvsr,released weights,36.523,34.549,63.61,5,runs/bench_scenes/doorbells-crf23/frvsr.json
+h264-crf23,doorbells,tecogan,released weights,35.381,33.495,63.61,5,runs/bench_scenes/doorbells-crf23/tecogan.json
+h264-crf23,doorbells,cda-vsr,released weights,36.697,34.556,78.66,5,runs/bench_scenes/doorbells-crf23/cda-vsr.json
+h264-crf23,doorbells,edsr,released weights,36.582,34.589,114.24,5,runs/bench_scenes/doorbells-crf23/edsr.json
+h264-crf23,doorbells,mobile-rrn+reuse,reuse-tau0-r30,36.281,34.348,20.27,5,runs/bench_scenes/doorbells-crf23/mobile-rrn-reuse-tau0-r30.json
+h264-crf23,doorbells,mobile-rrn+reuse,reuse-tau1-r30,36.286,34.346,18.02,5,runs/bench_scenes/doorbells-crf23/mobile-rrn-reuse-tau1-r30.json
+h264-crf23,doorbells,mobile-rrn+reuse,reuse-tau2-r30,36.238,34.294,14.12,5,runs/bench_scenes/doorbells-crf23/mobile-rrn-reuse-tau2-r30.json
+h264-crf23,doorbells,mobile-rrn+reuse,reuse-tau3-r30,36.131,34.187,11.56,5,runs/bench_scenes/doorbells-crf23/mobile-rrn-reuse-tau3-r30.json
+h264-crf23,doorbells,mobile-rrn+reuse,reuse-tau4-r30,36.018,34.075,10.36,5,runs/bench_scenes/doorbells-crf23/mobile-rrn-reuse-tau4-r30.json
+h264-crf23,doorbells,mobile-rrn+reuse,reuse-tau8-r30,35.444,33.523,8.4,5,runs/bench_scenes/doorbells-crf23/mobile-rrn-reuse-tau8-r30.json
+h264-crf23,doorbells,v4-codec@132500,"tau2, codec flow, no still refresh",37.26,35.179,17.59,5,runs/ft-eval/codec-nc-132500-norefresh/doorbells-crf23/v4-spk-tau2-codec.json
+h264-crf23,doorbells,v4-codec@132500,"tau3, codec flow, no still refresh",37.153,35.072,14.78,5,runs/ft-eval/codec-nc-132500-norefresh/doorbells-crf23/v4-spk-tau3-codec.json
+h264-crf23,doorbells,v4-codec@132500,"tau4, codec flow, no still refresh",37.05,34.965,13.16,5,runs/ft-eval/codec-nc-132500-norefresh/doorbells-crf23/v4-spk-tau4-codec.json
+h264-crf23,doorbells,v4-codec@132500,"tau6, codec flow, no still refresh",36.852,34.762,11.19,5,runs/ft-eval/codec-nc-132500-norefresh/doorbells-crf23/v4-spk-tau6-codec.json
+h264-crf23,doorbells,v4-codec@135000,"tau2, codec flow, no still refresh",37.245,35.175,17.85,5,runs/ft-eval/codec-nc-135000-norefresh/doorbells-crf23/v4-spk-tau2-codec.json
+h264-crf23,doorbells,v4-codec@137500,"tau2, codec flow, no still refresh",37.275,35.204,17.47,5,runs/ft-eval/codec-nc-137500-norefresh/doorbells-crf23/v4-spk-tau2-codec.json
+h264-crf23,doorbells,v4-codec@140000,"tau2, codec flow, no still refresh",37.285,35.213,17.28,5,runs/ft-eval/codec-nc-140000-norefresh/doorbells-crf23/v4-spk-tau2-codec.json
+h264-crf23,doorbells,v4 (base),tau2 + still refresh,36.392,34.439,22.33,5,runs/still-refresh2/crf23-tau2-r16f05/doorbells-crf23/v4-spk-tau2-refresh16-frac0.5.json
+clean,reds-dev,bicubic,released weights,27.702,26.374,0.06,4,runs/bench_scenes/reds-dev/bicubic.json
+clean,reds-dev,mobile-rrn,released weights,29.71,28.37,27.28,4,runs/bench_scenes/reds-dev/mobile-rrn.json
+clean,reds-dev,frvsr,released weights,29.883,28.531,63.61,4,runs/bench_scenes/reds-dev/frvsr.json
+clean,reds-dev,tecogan,released weights,29.027,27.652,63.61,4,runs/bench_scenes/reds-dev/tecogan.json
+clean,reds-dev,edsr,released weights,29.706,28.357,114.24,4,runs/bench_scenes/reds-dev/edsr.json
+clean,reds-dev,mobile-rrn+reuse,reuse-tau0-r30,29.71,28.37,27.29,4,runs/bench_scenes/reds-dev/mobile-rrn-reuse-tau0-r30.json
+clean,reds-dev,mobile-rrn+reuse,reuse-tau1-r30,29.709,28.369,27.3,4,runs/bench_scenes/reds-dev/mobile-rrn-reuse-tau1-r30.json
+clean,reds-dev,mobile-rrn+reuse,reuse-tau2-r30,29.699,28.356,27.3,4,runs/bench_scenes/reds-dev/mobile-rrn-reuse-tau2-r30.json
+clean,reds-dev,mobile-rrn+reuse,reuse-tau3-r30,29.656,28.307,27.3,4,runs/bench_scenes/reds-dev/mobile-rrn-reuse-tau3-r30.json
+clean,reds-dev,mobile-rrn+reuse,reuse-tau4-r30,29.564,28.208,27.3,4,runs/bench_scenes/reds-dev/mobile-rrn-reuse-tau4-r30.json
+clean,reds-dev,mobile-rrn+reuse,reuse-tau8-r30,28.799,27.413,27.3,4,runs/bench_scenes/reds-dev/mobile-rrn-reuse-tau8-r30.json
+clean,reds-dev,v4 (base),tau2 + still refresh,31.479,30.108,79.01,4,runs/still-refresh2/tau2-r16f05/reds-dev/v4-spk-tau2-refresh16-frac0.5.json
+clean,reds-dev,v4 (base),tau3 + still refresh,31.381,30.002,73.65,4,runs/still-refresh2/tau3-r16f05/reds-dev/v4-spk-tau3-refresh16-frac0.5.json
+clean,reds-dev,v4 (base),tau4 + still refresh,31.212,29.826,68.36,4,runs/still-refresh2/tau4-r16f05/reds-dev/v4-spk-tau4-refresh16-frac0.5.json
+clean,reds-dev,v4-codec@132500,tau2 + still refresh,31.417,30.045,78.75,4,runs/ft-eval/codec-nc-132500/reds-dev/v4-spk-tau2-refresh16-frac0.5.json
+clean,reds-dev,v4-codec@135000,tau2 + still refresh,31.351,29.979,78.74,4,runs/ft-eval/codec-nc-135000/reds-dev/v4-spk-tau2-refresh16-frac0.5.json
+clean,reds-dev,v4-codec@137500,tau2 + still refresh,31.381,30.008,78.18,4,runs/ft-eval/codec-nc-137500/reds-dev/v4-spk-tau2-refresh16-frac0.5.json
+clean,reds-dev,v4-codec@140000,tau2 + still refresh,31.386,30.01,78.09,4,runs/ft-eval/codec-nc-140000/reds-dev/v4-spk-tau2-refresh16-frac0.5.json
+h264-crf23,reds-dev,bicubic,released weights,26.599,24.83,0.06,4,runs/bench_scenes/reds-dev-crf23/bicubic.json
+h264-crf23,reds-dev,mobile-rrn,released weights,27.092,25.25,27.28,4,runs/bench_scenes/reds-dev-crf23/mobile-rrn.json
+h264-crf23,reds-dev,frvsr,released weights,27.123,25.277,63.61,4,runs/bench_scenes/reds-dev-crf23/frvsr.json
+h264-crf23,reds-dev,tecogan,released weights,26.839,25.018,63.61,4,runs/bench_scenes/reds-dev-crf23/tecogan.json
+h264-crf23,reds-dev,cda-vsr,released weights,27.835,26.106,78.66,4,runs/bench_scenes/reds-dev-crf23/cda-vsr.json
+h264-crf23,reds-dev,edsr,released weights,27.056,25.218,114.24,4,runs/bench_scenes/reds-dev-crf23/edsr.json
+h264-crf23,reds-dev,v4-codec@132500,"tau2, codec flow, still refresh",27.584,25.692,70.31,4,runs/ft-eval/codec-nc-132500/reds-dev-crf23/v4-spk-tau2-refresh16-frac0.5-codec.json
+clean,webcams-vcd2,bicubic,released weights,36.741,35.144,0.06,50,runs/bench_scenes/webcams-vcd2/bicubic.json
+clean,webcams-vcd2,mobile-rrn,released weights,39.792,37.985,27.28,50,runs/bench_scenes/webcams-vcd2/mobile-rrn.json
+clean,webcams-vcd2,frvsr,released weights,39.49,37.682,63.61,50,runs/bench_scenes/webcams-vcd2/frvsr.json
+clean,webcams-vcd2,mobile-rrn+reuse,reuse-tau0-r30,39.792,37.985,27.3,50,runs/bench_scenes/webcams-vcd2/mobile-rrn-reuse-tau0-r30.json
+clean,webcams-vcd2,mobile-rrn+reuse,reuse-tau1-r30,39.68,37.787,27.25,50,runs/bench_scenes/webcams-vcd2/mobile-rrn-reuse-tau1-r30.json
+clean,webcams-vcd2,v4 (base),tau2 + still refresh,39.504,37.473,49.78,50,runs/bigtest/parent/webcams-vcd2/v4-spk-tau2-refresh16-frac0.5.json
+clean,webcams-vcd2,v4-codec@135000,tau2 + still refresh,39.899,37.807,49.16,50,runs/bigtest/codec-135000/webcams-vcd2/v4-spk-tau2-refresh16-frac0.5.json
+h264-crf23,webcams-vcd2,bicubic,released weights,34.575,32.148,0.06,50,runs/bench_scenes/webcams-vcd2-crf23/bicubic.json
+h264-crf23,webcams-vcd2,mobile-rrn,released weights,35.375,32.709,27.28,50,runs/bench_scenes/webcams-vcd2-crf23/mobile-rrn.json
+h264-crf23,webcams-vcd2,frvsr,released weights,35.383,32.712,63.61,50,runs/bench_scenes/webcams-vcd2-crf23/frvsr.json
+h264-crf23,webcams-vcd2,cda-vsr,released weights,36.146,33.453,78.66,50,runs/bench_scenes/webcams-vcd2-crf23/cda-vsr.json
+h264-crf23,webcams-vcd2,mobile-rrn+reuse,reuse-tau0-r30,35.466,32.777,26.28,50,runs/bench_scenes/webcams-vcd2-crf23/mobile-rrn-reuse-tau0-r30.json
+h264-crf23,webcams-vcd2,mobile-rrn+reuse,reuse-tau1-r30,35.459,32.764,25.38,50,runs/bench_scenes/webcams-vcd2-crf23/mobile-rrn-reuse-tau1-r30.json
+h264-crf23,webcams-vcd2,mobile-rrn+reuse,reuse-tau2-r30,35.408,32.707,22.2,50,runs/bench_scenes/webcams-vcd2-crf23/mobile-rrn-reuse-tau2-r30.json
+h264-crf23,webcams-vcd2,mobile-rrn+reuse,reuse-tau3-r30,35.294,32.603,18.93,50,runs/bench_scenes/webcams-vcd2-crf23/mobile-rrn-reuse-tau3-r30.json
+h264-crf23,webcams-vcd2,v4-codec@135000,"tau2, codec flow, no still refresh",36.563,33.583,24.16,50,runs/bigtest/codec-135000/webcams-vcd2-crf23/v4-spk-tau2-codec.json
+h264-crf23,webcams-vcd2,v4-codec@135000,"tile-gated tau2, codec flow",36.58,33.594,35.08,50,runs/bigtest/codec-135000/webcams-vcd2-crf23/v4-tile-only-tau2-codec.json
+clean,cctv-meva,bicubic,released weights,25.891,24.619,0.06,40,runs/bench_scenes/cctv-meva/bicubic.json
+clean,cctv-meva,mobile-rrn,released weights,27.914,26.596,27.28,40,runs/bench_scenes/cctv-meva/mobile-rrn.json
+clean,cctv-meva,frvsr,released weights,27.771,26.457,63.61,40,runs/bench_scenes/cctv-meva/frvsr.json
+clean,cctv-meva,mobile-rrn+reuse,reuse-tau0-r30,27.922,26.604,27.16,40,runs/bench_scenes/cctv-meva/mobile-rrn-reuse-tau0-r30.json
+clean,cctv-meva,mobile-rrn+reuse,reuse-tau1-r30,27.942,26.619,20.78,40,runs/bench_scenes/cctv-meva/mobile-rrn-reuse-tau1-r30.json
+clean,cctv-meva,mobile-rrn+reuse,reuse-tau2-r30,27.931,26.593,8.69,40,runs/bench_scenes/cctv-meva/mobile-rrn-reuse-tau2-r30.json
+clean,cctv-meva,mobile-rrn+reuse,reuse-tau3-r30,27.921,26.577,4.43,40,runs/bench_scenes/cctv-meva/mobile-rrn-reuse-tau3-r30.json
+clean,cctv-meva,mobile-rrn+reuse,reuse-tau4-r30,27.913,26.568,3.34,40,runs/bench_scenes/cctv-meva/mobile-rrn-reuse-tau4-r30.json
+clean,cctv-meva,mobile-rrn+reuse,reuse-tau8-r30,27.879,26.532,2.27,40,runs/bench_scenes/cctv-meva/mobile-rrn-reuse-tau8-r30.json
+clean,cctv-meva,v4 (base),tau2 + still refresh,28.175,26.835,14.47,40,runs/bigtest/parent/cctv-meva/v4-spk-tau2-refresh16-frac0.5.json
+clean,cctv-meva,v4-codec@135000,tau2 + still refresh,28.15,26.81,14.38,40,runs/bigtest/codec-135000/cctv-meva/v4-spk-tau2-refresh16-frac0.5.json
+h264-crf23,cctv-meva,bicubic,released weights,25.748,24.372,0.06,40,runs/bench_scenes/cctv-meva-crf23/bicubic.json
+h264-crf23,cctv-meva,mobile-rrn,released weights,27.301,25.782,27.28,40,runs/bench_scenes/cctv-meva-crf23/mobile-rrn.json
+h264-crf23,cctv-meva,frvsr,released weights,27.237,25.724,63.61,40,runs/bench_scenes/cctv-meva-crf23/frvsr.json
+h264-crf23,cctv-meva,cda-vsr,released weights,27.397,25.916,78.66,40,runs/bench_scenes/cctv-meva-crf23/cda-vsr.json
+h264-crf23,cctv-meva,mobile-rrn+reuse,reuse-tau0-r30,27.384,25.86,16.6,40,runs/bench_scenes/cctv-meva-crf23/mobile-rrn-reuse-tau0-r30.json
+h264-crf23,cctv-meva,mobile-rrn+reuse,reuse-tau1-r30,27.397,25.872,12.48,40,runs/bench_scenes/cctv-meva-crf23/mobile-rrn-reuse-tau1-r30.json
+h264-crf23,cctv-meva,mobile-rrn+reuse,reuse-tau2-r30,27.399,25.872,6.96,40,runs/bench_scenes/cctv-meva-crf23/mobile-rrn-reuse-tau2-r30.json
+h264-crf23,cctv-meva,mobile-rrn+reuse,reuse-tau3-r30,27.388,25.862,4.41,40,runs/bench_scenes/cctv-meva-crf23/mobile-rrn-reuse-tau3-r30.json
+h264-crf23,cctv-meva,mobile-rrn+reuse,reuse-tau4-r30,27.378,25.852,3.34,40,runs/bench_scenes/cctv-meva-crf23/mobile-rrn-reuse-tau4-r30.json
+h264-crf23,cctv-meva,mobile-rrn+reuse,reuse-tau8-r30,27.352,25.826,2.26,40,runs/bench_scenes/cctv-meva-crf23/mobile-rrn-reuse-tau8-r30.json
+h264-crf23,cctv-meva,v4-codec@135000,"tau2, codec flow, no still refresh",27.619,26.091,8.36,40,runs/bigtest/codec-135000/cctv-meva-crf23/v4-spk-tau2-codec.json
+h264-crf23,cctv-meva,v4-codec@135000,"tile-gated tau2, codec flow",27.625,26.097,9.7,40,runs/bigtest/codec-135000/cctv-meva-crf23/v4-tile-only-tau2-codec.json
+reds4-cdaproto,reds4,cda-vsr,CDA-VSR protocol,28.165,26.545,78.66,4,runs/bench_scenes/reds4-crf23-cdaproto/cda-vsr.json
+reds4-cdaproto,reds4,mobile-rrn,CDA-VSR protocol,27.44,25.729,27.28,4,runs/bench_scenes/reds4-crf23-cdaproto/mobile-rrn.json
+reds4-cdaproto,reds4,frvsr,CDA-VSR protocol,27.494,25.775,63.61,4,runs/bench_scenes/reds4-crf23-cdaproto/frvsr.json
+reds4-cdaproto,reds4,bicubic,CDA-VSR protocol,26.713,25.079,0.06,4,runs/bench_scenes/reds4-crf23-cdaproto/bicubic.json
+reds4-cdaproto,reds4,v4-codec@132500,v4-charge-only-codec,27.853,26.104,77.7,4,runs/cdaproto/codec-132500/reds4-crf23-cdaproto/v4-charge-only-codec.json
+reds4-cdaproto,reds4,v4-codec@132500,v4-dense-codec,27.853,26.104,107.1,4,runs/cdaproto/codec-132500/reds4-crf23-cdaproto/v4-dense-codec.json
+reds4-cdaproto,reds4,v4-codec@132500,v4-forced-codec,27.853,26.104,107.1,4,runs/cdaproto/codec-132500/reds4-crf23-cdaproto/v4-forced-codec.json
+reds4-cdaproto,reds4,v4-codec@132500,v4-spk-tau2-codec,27.851,26.102,71.14,4,runs/cdaproto/codec-132500/reds4-crf23-cdaproto/v4-spk-tau2-codec.json
+reds4-cdaproto,reds4,v4-codec@132500,v4-tile-only-tau2-codec,27.851,26.102,94.15,4,runs/cdaproto/codec-132500/reds4-crf23-cdaproto/v4-tile-only-tau2-codec.json
+vid4-comisr,vid4,v4-codec@132500,v4-charge-only-codec,21.034,19.531,33.89,4,runs/cdaproto/codec-132500/vid4-crf23-comisr-causal/v4-charge-only-codec.json
+vid4-comisr,vid4,v4-codec@132500,v4-dense-codec,21.033,19.53,43.93,4,runs/cdaproto/codec-132500/vid4-crf23-comisr-causal/v4-dense-codec.json
+vid4-comisr,vid4,v4-codec@132500,v4-forced-codec,21.033,19.53,43.93,4,runs/cdaproto/codec-132500/vid4-crf23-comisr-causal/v4-forced-codec.json
+vid4-comisr,vid4,v4-codec@132500,v4-spk-tau2-codec,21.03,19.527,32.55,4,runs/cdaproto/codec-132500/vid4-crf23-comisr-causal/v4-spk-tau2-codec.json
+vid4-comisr,vid4,v4-codec@132500,v4-tile-only-tau2-codec,21.029,19.527,41.74,4,runs/cdaproto/codec-132500/vid4-crf23-comisr-causal/v4-tile-only-tau2-codec.json
+reds4-cdaproto,reds4,v4 (base),v4-charge-only,27.57,25.848,81.55,4,runs/cdaproto/parent/reds4-crf23-cdaproto/v4-charge-only.json
+reds4-cdaproto,reds4,v4 (base),v4-dense,27.569,25.847,111.98,4,runs/cdaproto/parent/reds4-crf23-cdaproto/v4-dense.json
+reds4-cdaproto,reds4,v4 (base),v4-forced,27.569,25.847,111.98,4,runs/cdaproto/parent/reds4-crf23-cdaproto/v4-forced.json
+reds4-cdaproto,reds4,v4 (base),v4-spk-tau1,27.573,25.851,78.65,4,runs/cdaproto/parent/reds4-crf23-cdaproto/v4-spk-tau1.json
+reds4-cdaproto,reds4,v4 (base),v4-tile-only-tau1,27.572,25.85,106.76,4,runs/cdaproto/parent/reds4-crf23-cdaproto/v4-tile-only-tau1.json
+vid4-comisr,vid4,v4 (base),v4-charge-only,20.968,19.466,36.3,4,runs/cdaproto/parent/vid4-crf23-comisr-causal/v4-charge-only.json
+vid4-comisr,vid4,v4 (base),v4-dense,20.967,19.464,46.3,4,runs/cdaproto/parent/vid4-crf23-comisr-causal/v4-dense.json
+vid4-comisr,vid4,v4 (base),v4-forced,20.967,19.464,46.3,4,runs/cdaproto/parent/vid4-crf23-comisr-causal/v4-forced.json
+vid4-comisr,vid4,v4 (base),v4-spk-tau1,20.966,19.463,35.28,4,runs/cdaproto/parent/vid4-crf23-comisr-causal/v4-spk-tau1.json
+vid4-comisr,vid4,v4 (base),v4-tile-only-tau1,20.966,19.463,44.88,4,runs/cdaproto/parent/vid4-crf23-comisr-causal/v4-tile-only-tau1.json

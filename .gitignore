@@ -1,0 +1,12 @@
+/.venv/
+/assets/
+/runs/
+__pycache__/
+*.py[cod]
+.DS_Store
+/docs/paper/*.aux
+/docs/paper/*.bbl
+/docs/paper/*.blg
+/docs/paper/*.log
+/docs/paper/*.out
+/docs/paper/*.synctex.gz

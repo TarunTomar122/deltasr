@@ -1,0 +1,8 @@
+# Python 3.11+. FFmpeg must be on PATH for video input/output; the codec-aware mode also needs the patched
+# decoder built by bench_scenes/codec/build.sh (otherwise upscale_video.py falls back to optical flow).
+torch>=2.5
+numpy
+pillow
+scipy
+matplotlib
+opencv-python-headless

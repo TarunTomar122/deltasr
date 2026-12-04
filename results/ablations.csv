@@ -1,0 +1,76 @@
+comparison,track,scene,step,metric,value
+Dense control,clean,reds4,130000,RGB PSNR dB,30.311
+DeltaSR spiking,clean,reds4,130000,RGB PSNR dB,30.296
+DeltaSR spiking,clean,reds4,130000,Dense work share (approximate),0.73
+Codec adapters minus reconstruction-only baseline,h264-crf23,calls,132500,Delta Y-PSNR dB,0.04
+Codec adapters minus reconstruction-only baseline,h264-crf23,doorbells,132500,Delta Y-PSNR dB,0.21
+Codec adapters minus reconstruction-only baseline,h264-crf23,webcams,132500,Delta Y-PSNR dB,0.40
+Reconstruction-only baseline minus 130k DeltaSR,clean,doorbells,132500,Delta Y-PSNR dB,-0.38
+DeltaSR 130k,clean,calls,130000,Y-PSNR dB,34.110
+DeltaSR 130k,clean,calls,130000,Event G per frame,26.1
+Reconstruction only,clean,calls,132500,Y-PSNR dB,34.088
+Reconstruction only,clean,calls,132500,Event G per frame,25.8
+Gated,clean,calls,132500,Y-PSNR dB,34.052
+Gated,clean,calls,132500,Event G per frame,24.6
+Codec adapters,clean,calls,132500,Y-PSNR dB,34.128
+Codec adapters,clean,calls,132500,Event G per frame,25.9
+DeltaSR 130k,clean,doorbells,130000,Y-PSNR dB,40.317
+DeltaSR 130k,clean,doorbells,130000,Event G per frame,20.5
+Reconstruction only,clean,doorbells,132500,Y-PSNR dB,39.937
+Reconstruction only,clean,doorbells,132500,Event G per frame,20.5
+Gated,clean,doorbells,132500,Y-PSNR dB,39.734
+Gated,clean,doorbells,132500,Event G per frame,19.0
+Codec adapters,clean,doorbells,132500,Y-PSNR dB,40.197
+Codec adapters,clean,doorbells,132500,Event G per frame,20.2
+DeltaSR 130k,clean,webcams,130000,Y-PSNR dB,42.279
+DeltaSR 130k,clean,webcams,130000,Event G per frame,33.0
+Reconstruction only,clean,webcams,132500,Y-PSNR dB,42.124
+Reconstruction only,clean,webcams,132500,Event G per frame,32.6
+Gated,clean,webcams,132500,Y-PSNR dB,42.084
+Gated,clean,webcams,132500,Event G per frame,29.0
+Codec adapters,clean,webcams,132500,Y-PSNR dB,42.290
+Codec adapters,clean,webcams,132500,Event G per frame,32.6
+DeltaSR 130k,clean,reds-dev,130000,Y-PSNR dB,31.479
+DeltaSR 130k,clean,reds-dev,130000,Event G per frame,79.0
+Reconstruction only,clean,reds-dev,132500,Y-PSNR dB,31.376
+Reconstruction only,clean,reds-dev,132500,Event G per frame,78.5
+Gated,clean,reds-dev,132500,Y-PSNR dB,31.373
+Gated,clean,reds-dev,132500,Event G per frame,76.3
+Codec adapters,clean,reds-dev,132500,Y-PSNR dB,31.417
+Codec adapters,clean,reds-dev,132500,Event G per frame,78.8
+DeltaSR 130k,h264-crf23,calls,130000,Y-PSNR dB,31.077
+DeltaSR 130k,h264-crf23,calls,130000,Event G per frame,24.2
+Reconstruction only,h264-crf23,calls,132500,Y-PSNR dB,31.595
+Reconstruction only,h264-crf23,calls,132500,Event G per frame,23.8
+Gated,h264-crf23,calls,132500,Y-PSNR dB,31.762
+Gated,h264-crf23,calls,132500,Event G per frame,22.8
+Codec adapters,h264-crf23,calls,132500,Y-PSNR dB,31.632
+Codec adapters,h264-crf23,calls,132500,Event G per frame,21.7
+DeltaSR 130k,h264-crf23,doorbells,130000,Y-PSNR dB,36.392
+DeltaSR 130k,h264-crf23,doorbells,130000,Event G per frame,22.3
+Reconstruction only,h264-crf23,doorbells,132500,Y-PSNR dB,37.081
+Reconstruction only,h264-crf23,doorbells,132500,Event G per frame,22.0
+Gated,h264-crf23,doorbells,132500,Y-PSNR dB,37.301
+Gated,h264-crf23,doorbells,132500,Event G per frame,20.5
+Codec adapters,h264-crf23,doorbells,132500,Y-PSNR dB,37.291
+Codec adapters,h264-crf23,doorbells,132500,Event G per frame,20.0
+DeltaSR 130k,h264-crf23,webcams,130000,Y-PSNR dB,36.769
+DeltaSR 130k,h264-crf23,webcams,130000,Event G per frame,31.5
+Reconstruction only,h264-crf23,webcams,132500,Y-PSNR dB,37.523
+Reconstruction only,h264-crf23,webcams,132500,Event G per frame,30.8
+Gated,h264-crf23,webcams,132500,Y-PSNR dB,37.869
+Gated,h264-crf23,webcams,132500,Event G per frame,27.7
+Codec adapters,h264-crf23,webcams,132500,Y-PSNR dB,37.920
+Codec adapters,h264-crf23,webcams,132500,Event G per frame,29.0
+SPyNet replaced by decoder vectors,h264-crf23,calls,130000,Delta Y-PSNR dB,-0.033
+SPyNet replaced by decoder vectors,h264-crf23,calls,130000,Delta event G per frame,-3.55
+SPyNet replaced by decoder vectors,h264-crf23,doorbells,130000,Delta Y-PSNR dB,-0.004
+SPyNet replaced by decoder vectors,h264-crf23,doorbells,130000,Delta event G per frame,-3.30
+SPyNet replaced by decoder vectors,h264-crf23,webcams,130000,Delta Y-PSNR dB,-0.016
+SPyNet replaced by decoder vectors,h264-crf23,webcams,130000,Delta event G per frame,-3.58
+SPyNet replaced by decoder vectors,h264-crf23,reds-dev,130000,Delta Y-PSNR dB,-0.027
+SPyNet replaced by decoder vectors,h264-crf23,reds-dev,130000,Delta event G per frame,-5.72
+Codec with still refresh,h264-crf23,calls,132500,Y-PSNR dB,31.63
+Codec with still refresh,h264-crf23,calls,132500,Event G per frame,21.7
+Codec without still refresh,h264-crf23,calls,132500,Y-PSNR dB,31.63
+Codec without still refresh,h264-crf23,calls,132500,Event G per frame,18.9

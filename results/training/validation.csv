@@ -1,0 +1,7 @@
+run,step,metric,frames_per_clip,weights,db
+deltasr-base,10000,REDS dev PSNR,30,raw,29.445
+deltasr-base,25000,REDS dev PSNR,30,raw,29.648
+deltasr-base,30000,REDS dev PSNR,100,ema,29.906
+deltasr-base,100000,REDS dev PSNR strict FP32,100,ema,30.03164
+deltasr-spiking,112150,REDS dev PSNR,100,ema,30.06716
+deltasr-spiking,126400,REDS dev PSNR,100,ema,30.13133

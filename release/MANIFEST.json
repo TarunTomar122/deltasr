@@ -1,0 +1,428 @@
+{
+  "datasets": {
+    "calls": {
+      "frozen_manifest_available": false,
+      "licence_source": "bench_scenes/manifest.py",
+      "licences": [
+        {
+          "id": "FourPeople",
+          "licence": "public domain",
+          "url": "https://media.xiph.org/video/derf/y4m/FourPeople_1280x720_60.y4m"
+        },
+        {
+          "id": "Johnny",
+          "licence": "public domain",
+          "url": "https://media.xiph.org/video/derf/y4m/Johnny_1280x720_60.y4m"
+        },
+        {
+          "id": "KristenAndSara",
+          "licence": "public domain",
+          "url": "https://media.xiph.org/video/derf/y4m/KristenAndSara_1280x720_60.y4m"
+        },
+        {
+          "id": "vidyo1",
+          "licence": "public domain",
+          "url": "https://media.xiph.org/video/derf/y4m/vidyo1_720p_60fps.y4m"
+        },
+        {
+          "id": "vidyo3",
+          "licence": "public domain",
+          "url": "https://media.xiph.org/video/derf/y4m/vidyo3_720p_60fps.y4m"
+        },
+        {
+          "id": "vidyo4",
+          "licence": "public domain",
+          "url": "https://media.xiph.org/video/derf/y4m/vidyo4_720p_60fps.y4m"
+        }
+      ],
+      "manifest_sha256": [
+        "031b709f5113fdb41cc23e35925c6d5a3bd77c04bd626cf4efa98e5d589a5bd6"
+      ]
+    },
+    "calls-crf23": {
+      "frozen_manifest_available": false,
+      "licence_source": "bench_scenes/manifest.py",
+      "licences": [
+        {
+          "id": "FourPeople",
+          "licence": "public domain",
+          "url": "https://media.xiph.org/video/derf/y4m/FourPeople_1280x720_60.y4m"
+        },
+        {
+          "id": "Johnny",
+          "licence": "public domain",
+          "url": "https://media.xiph.org/video/derf/y4m/Johnny_1280x720_60.y4m"
+        },
+        {
+          "id": "KristenAndSara",
+          "licence": "public domain",
+          "url": "https://media.xiph.org/video/derf/y4m/KristenAndSara_1280x720_60.y4m"
+        },
+        {
+          "id": "vidyo1",
+          "licence": "public domain",
+          "url": "https://media.xiph.org/video/derf/y4m/vidyo1_720p_60fps.y4m"
+        },
+        {
+          "id": "vidyo3",
+          "licence": "public domain",
+          "url": "https://media.xiph.org/video/derf/y4m/vidyo3_720p_60fps.y4m"
+        },
+        {
+          "id": "vidyo4",
+          "licence": "public domain",
+          "url": "https://media.xiph.org/video/derf/y4m/vidyo4_720p_60fps.y4m"
+        }
+      ],
+      "manifest_sha256": [
+        "d3c9784467ed7d9c757b830cb305831ec2aecf6a333a192ef0718861e6b92e71"
+      ]
+    },
+    "cctv-meva": {
+      "frozen_manifest_available": false,
+      "licence_source": "scripts/prep_bigtest.py",
+      "licences": [
+        {
+          "attribution": "MEVA KF1 by Kitware Inc. and IARPA",
+          "licence": "CC BY 4.0",
+          "licence_url": "https://mevadata.org/resources/MEVA-data-license.txt"
+        }
+      ],
+      "manifest_sha256": [
+        "b9824d613b4250f8d394b8c199dcf6596e275773eb2a9b275efb2338fbb303c5"
+      ]
+    },
+    "cctv-meva-crf23": {
+      "frozen_manifest_available": false,
+      "licence_source": "scripts/prep_bigtest.py",
+      "licences": [
+        {
+          "attribution": "MEVA KF1 by Kitware Inc. and IARPA",
+          "licence": "CC BY 4.0",
+          "licence_url": "https://mevadata.org/resources/MEVA-data-license.txt"
+        }
+      ],
+      "manifest_sha256": [
+        "8851364bf9e755b2bb5a81b43c5fd37af6985cd1813556865c6963ab178d450f"
+      ]
+    },
+    "doorbells": {
+      "frozen_manifest_available": false,
+      "licence_source": "bench_scenes/manifest.py",
+      "licences": [
+        {
+          "id": "largo",
+          "licence": "PD-automated",
+          "page": "https://commons.wikimedia.org/wiki/File:2025_Largo%2C_FL_tornado_flips_mobile_home.webm",
+          "rights_notes": "",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/2025_Largo%2C_FL_tornado_flips_mobile_home.webm"
+        },
+        {
+          "id": "bear",
+          "licence": "PD-automated",
+          "page": "https://commons.wikimedia.org/wiki/File:Surveillance_camera_captures_bear_in_Franklin_County_for_first_time_in_nearly_20_years.webm",
+          "rights_notes": "license review needed",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Surveillance_camera_captures_bear_in_Franklin_County_for_first_time_in_nearly_20_years.webm"
+        },
+        {
+          "id": "hilliard",
+          "licence": "PD-automated",
+          "page": "https://commons.wikimedia.org/wiki/File:Home_surveillance_camera_captures_Hilliard_shooting.webm",
+          "rights_notes": "license review needed",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Home_surveillance_camera_captures_Hilliard_shooting.webm"
+        },
+        {
+          "id": "fuentes",
+          "licence": "PD-automated",
+          "page": "https://commons.wikimedia.org/wiki/File:CC-TV_Footage_Shows_Triple_Homicide_Suspect_Standing_Near_Nick_Fuentes%27_Door_-_Part_1.webm",
+          "rights_notes": "",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/CC-TV_Footage_Shows_Triple_Homicide_Suspect_Standing_Near_Nick_Fuentes%27_Door_-_Part_1.webm"
+        },
+        {
+          "id": "encounter",
+          "licence": "PD-automated",
+          "page": "https://commons.wikimedia.org/wiki/File:Doorbell_Chud_-_Full_Original_Unedited_Ring_Doorbell_Encounter_Without_Commentary.webm",
+          "rights_notes": "license review needed; personality rights; de minimis",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Doorbell_Chud_-_Full_Original_Unedited_Ring_Doorbell_Encounter_Without_Commentary.webm"
+        }
+      ],
+      "manifest_sha256": [
+        "972ef49df04c345ee92db4fd051e5aefb8a1f8a43194bee6de92c10cc6163402"
+      ]
+    },
+    "doorbells-crf23": {
+      "frozen_manifest_available": false,
+      "licence_source": "bench_scenes/manifest.py",
+      "licences": [
+        {
+          "id": "largo",
+          "licence": "PD-automated",
+          "page": "https://commons.wikimedia.org/wiki/File:2025_Largo%2C_FL_tornado_flips_mobile_home.webm",
+          "rights_notes": "",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/2025_Largo%2C_FL_tornado_flips_mobile_home.webm"
+        },
+        {
+          "id": "bear",
+          "licence": "PD-automated",
+          "page": "https://commons.wikimedia.org/wiki/File:Surveillance_camera_captures_bear_in_Franklin_County_for_first_time_in_nearly_20_years.webm",
+          "rights_notes": "license review needed",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Surveillance_camera_captures_bear_in_Franklin_County_for_first_time_in_nearly_20_years.webm"
+        },
+        {
+          "id": "hilliard",
+          "licence": "PD-automated",
+          "page": "https://commons.wikimedia.org/wiki/File:Home_surveillance_camera_captures_Hilliard_shooting.webm",
+          "rights_notes": "license review needed",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Home_surveillance_camera_captures_Hilliard_shooting.webm"
+        },
+        {
+          "id": "fuentes",
+          "licence": "PD-automated",
+          "page": "https://commons.wikimedia.org/wiki/File:CC-TV_Footage_Shows_Triple_Homicide_Suspect_Standing_Near_Nick_Fuentes%27_Door_-_Part_1.webm",
+          "rights_notes": "",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/68/CC-TV_Footage_Shows_Triple_Homicide_Suspect_Standing_Near_Nick_Fuentes%27_Door_-_Part_1.webm"
+        },
+        {
+          "id": "encounter",
+          "licence": "PD-automated",
+          "page": "https://commons.wikimedia.org/wiki/File:Doorbell_Chud_-_Full_Original_Unedited_Ring_Doorbell_Encounter_Without_Commentary.webm",
+          "rights_notes": "license review needed; personality rights; de minimis",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Doorbell_Chud_-_Full_Original_Unedited_Ring_Doorbell_Encounter_Without_Commentary.webm"
+        }
+      ],
+      "manifest_sha256": [
+        "5f3f648b8040f232262b1096233f0db006f92931819f86d3604f5b01aa9f557b"
+      ]
+    },
+    "reds-dev": {
+      "frozen_manifest_available": false,
+      "licence_source": "bench_scenes/manifest.py",
+      "licences": [
+        {
+          "licence": "CC-BY-4.0"
+        }
+      ],
+      "manifest_sha256": [
+        "7fbb53358c65909211af5bdf5f619074cca2d38f3e10136b4e36c07bc5e766e4"
+      ]
+    },
+    "reds-dev-crf23": {
+      "frozen_manifest_available": false,
+      "licence_source": "bench_scenes/manifest.py",
+      "licences": [
+        {
+          "licence": "CC-BY-4.0"
+        }
+      ],
+      "manifest_sha256": [
+        "b35749611a1460397398ad6e1e5602249aaf13391b38d58e1c48cbbb3e284562"
+      ]
+    },
+    "reds4-crf23-cdaproto": {
+      "frozen_manifest_available": false,
+      "licence_source": "bench_scenes/manifest.py",
+      "licences": [
+        {
+          "licence": "CC-BY-4.0"
+        }
+      ],
+      "manifest_sha256": [
+        "8c78b76bd846a3e3f0929a5e5214453e87ecbfa708745eaa55f096bb59fb13da"
+      ]
+    },
+    "vid4-crf23-comisr-causal": {
+      "frozen_manifest_available": false,
+      "licence_source": "bench_scenes/manifest.py",
+      "licences": [
+        {
+          "licence": "no dataset licence located"
+        }
+      ],
+      "manifest_sha256": [
+        "6cc962bf28bd2fc6e77cc5a1c46cbca0a6a256d13169e81d8d2e77b058d2333e"
+      ]
+    },
+    "webcams": {
+      "frozen_manifest_available": false,
+      "licence_source": "bench_scenes/manifest.py",
+      "licences": [
+        {
+          "id": "54e9f7b6",
+          "licence": "CDLA-Permissive-2.0",
+          "url": "https://vcdpublic.blob.core.windows.net/vcd1/yuv420/th/54e9f7b6a15b07e90b4836eb6ffb58ae_1920x1080_30.yuv"
+        },
+        {
+          "id": "2326ac1d",
+          "licence": "CDLA-Permissive-2.0",
+          "url": "https://vcdpublic.blob.core.windows.net/vcd1/yuv420/th/2326ac1d3e069fbd86e2ca79082e19f9_1920x1080_30.yuv"
+        },
+        {
+          "id": "fbdfa436",
+          "licence": "CDLA-Permissive-2.0",
+          "url": "https://vcdpublic.blob.core.windows.net/vcd1/yuv420/th/fbdfa436d72b83ff284396579bcd6da5_1920x1080_30.yuv"
+        },
+        {
+          "id": "8bff85c4",
+          "licence": "CDLA-Permissive-2.0",
+          "url": "https://vcdpublic.blob.core.windows.net/vcd1/yuv420/th/8bff85c461e9f6ae39f3900d581b1d05_1920x1080_30.yuv"
+        },
+        {
+          "id": "0380a333",
+          "licence": "CDLA-Permissive-2.0",
+          "url": "https://vcdpublic.blob.core.windows.net/vcd1/yuv420/th/0380a333cb0fef69001fb4260e2a705f_1920x1080_30.yuv"
+        },
+        {
+          "id": "2242e0be",
+          "licence": "CDLA-Permissive-2.0",
+          "url": "https://vcdpublic.blob.core.windows.net/vcd1/yuv420/th/2242e0be13a37cf78b00aaeafa54d4a7_1920x1080_30.yuv"
+        }
+      ],
+      "manifest_sha256": [
+        "9245824cc84f3bbe910a923539b8402f26dc43929ae3857d6a93baaa562660bf"
+      ]
+    },
+    "webcams-crf23": {
+      "frozen_manifest_available": false,
+      "licence_source": "bench_scenes/manifest.py",
+      "licences": [
+        {
+          "id": "54e9f7b6",
+          "licence": "CDLA-Permissive-2.0",
+          "url": "https://vcdpublic.blob.core.windows.net/vcd1/yuv420/th/54e9f7b6a15b07e90b4836eb6ffb58ae_1920x1080_30.yuv"
+        },
+        {
+          "id": "2326ac1d",
+          "licence": "CDLA-Permissive-2.0",
+          "url": "https://vcdpublic.blob.core.windows.net/vcd1/yuv420/th/2326ac1d3e069fbd86e2ca79082e19f9_1920x1080_30.yuv"
+        },
+        {
+          "id": "fbdfa436",
+          "licence": "CDLA-Permissive-2.0",
+          "url": "https://vcdpublic.blob.core.windows.net/vcd1/yuv420/th/fbdfa436d72b83ff284396579bcd6da5_1920x1080_30.yuv"
+        },
+        {
+          "id": "8bff85c4",
+          "licence": "CDLA-Permissive-2.0",
+          "url": "https://vcdpublic.blob.core.windows.net/vcd1/yuv420/th/8bff85c461e9f6ae39f3900d581b1d05_1920x1080_30.yuv"
+        },
+        {
+          "id": "0380a333",
+          "licence": "CDLA-Permissive-2.0",
+          "url": "https://vcdpublic.blob.core.windows.net/vcd1/yuv420/th/0380a333cb0fef69001fb4260e2a705f_1920x1080_30.yuv"
+        },
+        {
+          "id": "2242e0be",
+          "licence": "CDLA-Permissive-2.0",
+          "url": "https://vcdpublic.blob.core.windows.net/vcd1/yuv420/th/2242e0be13a37cf78b00aaeafa54d4a7_1920x1080_30.yuv"
+        }
+      ],
+      "manifest_sha256": [
+        "300a5734e495ddc896e7884c146133b09a3cfae6977ca965e258a1c2492517c6"
+      ]
+    },
+    "webcams-vcd2": {
+      "frozen_manifest_available": false,
+      "licence_source": "scripts/prep_bigtest.py",
+      "licences": [
+        {
+          "licence": "CDLA-Permissive-2.0",
+          "licence_url": "https://github.com/microsoft/VCD/blob/main/LICENSE-DATA"
+        }
+      ],
+      "manifest_sha256": [
+        "1a6f141c570d1b8e8d3bee7184010c46928d828ed8ccf14ffdcc9da76cdd68cd"
+      ]
+    },
+    "webcams-vcd2-crf23": {
+      "frozen_manifest_available": false,
+      "licence_source": "scripts/prep_bigtest.py",
+      "licences": [
+        {
+          "licence": "CDLA-Permissive-2.0",
+          "licence_url": "https://github.com/microsoft/VCD/blob/main/LICENSE-DATA"
+        }
+      ],
+      "manifest_sha256": [
+        "4e3bb3be78b2e50995fab109a1a1c5d03d148c72587cbf7cec4920ec2d5a23ae"
+      ]
+    }
+  },
+  "files": {
+    "../docs/paper/figs/architecture.pdf": {
+      "bytes": 41825,
+      "sha256": "56b610d5ae553748dbdfcc65bfc6119653f517837aaf43f287777d388fdd0c74"
+    },
+    "../docs/paper/figs/architecture.png": {
+      "bytes": 125306,
+      "sha256": "f00fea5349355567876c32324b5eb3d14e6b436061289a05ab19cc90d1c03b82"
+    },
+    "../docs/paper/figs/bigsets.pdf": {
+      "bytes": 29135,
+      "sha256": "05c08a8bb72e3e81e3f71134531b5778537da076b5fc00c2752f99dd9512c2e3"
+    },
+    "../docs/paper/figs/bigsets.png": {
+      "bytes": 77220,
+      "sha256": "d89a72bd7ff5e0490419686507fe5547d307f0fef704b57c6a9b485aa6e40309"
+    },
+    "../docs/paper/figs/captions.md": {
+      "bytes": 2439,
+      "sha256": "bc65b224101fe30b66c018ba8b7778c280ae0d710cb80da4e6c4b290c010788f"
+    },
+    "../docs/paper/figs/frontier_clean.pdf": {
+      "bytes": 47286,
+      "sha256": "5ab98cb848a9db0e18ab0c7cc929c560500e9926666a2126ad1fa11376873aea"
+    },
+    "../docs/paper/figs/frontier_clean.png": {
+      "bytes": 283613,
+      "sha256": "690dfa94dcd2fbe0997c65d5be3d338bf69fd3cc6d92583b1a3fc66c44f35170"
+    },
+    "../docs/paper/figs/frontier_h264.pdf": {
+      "bytes": 48540,
+      "sha256": "77322e51491fa8fd244b0aa5fd30ce586b23fae5521f1bfc05272798727d8bce"
+    },
+    "../docs/paper/figs/frontier_h264.png": {
+      "bytes": 306318,
+      "sha256": "2061e9a3dde14ac04048d808d40cc3a25cb503a80941f2a3e878e39bce752b9d"
+    },
+    "../docs/paper/figs/spike_demo.png": {
+      "bytes": 847009,
+      "sha256": "30d6b01aed3b1bcab872225c90b4beda9e5ac3b32ef96568085b8db2729a55c7"
+    },
+    "../docs/paper/figs/tau_trace.pdf": {
+      "bytes": 32640,
+      "sha256": "036852e7e34dcb5a66de26441ea9464f525fb604502242c663c6130c8396800c"
+    },
+    "../docs/paper/figs/tau_trace.png": {
+      "bytes": 146416,
+      "sha256": "a096700006cd85bac9e7ca416438971b3e05881c5b77bb3e1b63aa12cf63fe54"
+    },
+    "README.md": {
+      "bytes": 1088,
+      "sha256": "0e4a1f0fe9dd483bc8f7461c6aa174f6f634adc3814553116767dc0598f526b9"
+    },
+    "deltasr-130k.pt": {
+      "bytes": 7264398,
+      "sha256": "2cbd7a5ddffdbe4df9b0ede22bbdf2b7119da97f3977a02eaf36ba8df6c6a5c9",
+      "source_sha256": "96adc354b255df2b0241822c543cb00f263445bd81cc0b5982d81aed5b87c768",
+      "step": 130000,
+      "weights": "ema"
+    },
+    "deltasr-c-140k.pt": {
+      "bytes": 7269914,
+      "sha256": "5fa71bc8b9feccd9422c5082ae0d9ace7c6b8c105b3434efd463155559aa82ae",
+      "source_sha256": "decc5dd0164d71f981c93ff169822fb8ff6243b1ee96de64570e162c10ad1c52",
+      "step": 140000,
+      "weights": "ema"
+    },
+    "results.csv": {
+      "bytes": 27897,
+      "sha256": "cb2914624e6a57b3696b4e554ad11d009ad18359034fc1f4a69f9b4bfbe1813b"
+    },
+    "results.json": {
+      "bytes": 51952,
+      "sha256": "6e258efbaf1e1b9cf368f2deff8ad1240bb2d4004b10207dd7c4042bd9d3d1d2"
+    }
+  },
+  "missing_checkpoints": [],
+  "version": 1
+}

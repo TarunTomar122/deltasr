@@ -1,0 +1,183 @@
+track,scene,model,checkpoint,setting,y_psnr_db,rgb_psnr_db,event_gmac_per_frame,clips
+clean,calls,Bicubic,,released weights,30.58,29.204,0.06,6
+clean,calls,Mobile RRN,,released weights,33.545,32.097,27.28,6
+clean,calls,FRVSR,,released weights,33.542,32.093,63.61,6
+clean,calls,TecoGAN,,released weights,32.95,31.47,63.61,6
+clean,calls,EDSR-baseline,,released weights,34.102,32.63,114.24,6
+clean,calls,Mobile RRN + frame reuse,,"frame reuse, change threshold 0, refresh every 30 frames",33.548,32.1,27.02,6
+clean,calls,Mobile RRN + frame reuse,,"frame reuse, change threshold 1, refresh every 30 frames",33.578,32.068,27.01,6
+clean,calls,Mobile RRN + frame reuse,,"frame reuse, change threshold 2, refresh every 30 frames",33.527,31.976,22.42,6
+clean,calls,Mobile RRN + frame reuse,,"frame reuse, change threshold 3, refresh every 30 frames",33.39,31.837,19.1,6
+clean,calls,Mobile RRN + frame reuse,,"frame reuse, change threshold 4, refresh every 30 frames",33.214,31.662,17.22,6
+clean,calls,Mobile RRN + frame reuse,,"frame reuse, change threshold 8, refresh every 30 frames",32.361,30.823,13.84,6
+clean,calls,DeltaSR,,"alertness τ1, still refresh",34.228,32.73,49.49,6
+clean,calls,DeltaSR,,"alertness τ2, still refresh",34.11,32.549,26.09,6
+clean,calls,DeltaSR,,"alertness τ3, still refresh",34.01,32.445,22.84,6
+clean,calls,DeltaSR,,"alertness τ4, still refresh",33.907,32.342,20.99,6
+clean,calls,DeltaSR,,"alertness τ6, still refresh",33.671,32.11,18.61,6
+clean,calls,DeltaSR,,"alertness τ8, still refresh",33.396,31.842,17.02,6
+clean,calls,DeltaSR-C,132.5k,"alertness τ2, still refresh",34.128,32.566,25.89,6
+clean,calls,DeltaSR-C,135k,"alertness τ2, still refresh",34.118,32.555,26.03,6
+clean,calls,DeltaSR-C,140k,"alertness τ2, still refresh",34.13,32.564,25.55,6
+h264-crf23,calls,Bicubic,,released weights,29.781,27.952,0.06,6
+h264-crf23,calls,Mobile RRN,,released weights,30.963,28.922,27.28,6
+h264-crf23,calls,FRVSR,,released weights,31.067,28.999,63.61,6
+h264-crf23,calls,TecoGAN,,released weights,30.196,28.212,63.61,6
+h264-crf23,calls,CDA-VSR,,released weights,31.615,29.691,78.66,6
+h264-crf23,calls,EDSR-baseline,,released weights,31.102,29.019,114.24,6
+h264-crf23,calls,Mobile RRN + frame reuse,,"frame reuse, change threshold 0, refresh every 30 frames",31.15,29.076,23.05,6
+h264-crf23,calls,Mobile RRN + frame reuse,,"frame reuse, change threshold 1, refresh every 30 frames",31.155,29.08,20.85,6
+h264-crf23,calls,Mobile RRN + frame reuse,,"frame reuse, change threshold 2, refresh every 30 frames",31.145,29.072,17.14,6
+h264-crf23,calls,Mobile RRN + frame reuse,,"frame reuse, change threshold 3, refresh every 30 frames",31.114,29.045,16.12,6
+h264-crf23,calls,Mobile RRN + frame reuse,,"frame reuse, change threshold 4, refresh every 30 frames",31.067,29.004,15.46,6
+h264-crf23,calls,Mobile RRN + frame reuse,,"frame reuse, change threshold 8, refresh every 30 frames",30.698,28.683,12.92,6
+h264-crf23,calls,DeltaSR-C,132.5k,"alertness τ2, decoder motion vectors",31.631,29.522,18.94,6
+h264-crf23,calls,DeltaSR-C,132.5k,"alertness τ3, decoder motion vectors",31.622,29.514,17.2,6
+h264-crf23,calls,DeltaSR-C,132.5k,"alertness τ4, decoder motion vectors",31.604,29.499,15.79,6
+h264-crf23,calls,DeltaSR-C,132.5k,"alertness τ6, decoder motion vectors",31.538,29.443,13.46,6
+h264-crf23,calls,DeltaSR-C,135k,"alertness τ2, decoder motion vectors",31.808,29.68,19.04,6
+h264-crf23,calls,DeltaSR-C,140k,"alertness τ2, decoder motion vectors",31.887,29.8,18.45,6
+h264-crf23,calls,DeltaSR,,"alertness τ2, still refresh",31.077,29.02,24.22,6
+clean,webcams,Bicubic,,released weights,37.934,36.357,0.06,6
+clean,webcams,Mobile RRN,,released weights,41.727,39.937,27.28,6
+clean,webcams,FRVSR,,released weights,42.023,40.177,63.61,6
+clean,webcams,TecoGAN,,released weights,40.927,39.008,63.61,6
+clean,webcams,EDSR-baseline,,released weights,41.841,40.024,114.24,6
+clean,webcams,Mobile RRN + frame reuse,,"frame reuse, change threshold 0, refresh every 30 frames",41.736,39.945,27.26,6
+clean,webcams,Mobile RRN + frame reuse,,"frame reuse, change threshold 1, refresh every 30 frames",41.55,39.628,25.52,6
+clean,webcams,Mobile RRN + frame reuse,,"frame reuse, change threshold 2, refresh every 30 frames",40.957,38.747,24.19,6
+clean,webcams,Mobile RRN + frame reuse,,"frame reuse, change threshold 3, refresh every 30 frames",40.248,37.894,21.62,6
+clean,webcams,Mobile RRN + frame reuse,,"frame reuse, change threshold 4, refresh every 30 frames",39.496,37.118,19.32,6
+clean,webcams,Mobile RRN + frame reuse,,"frame reuse, change threshold 8, refresh every 30 frames",36.94,34.73,14.07,6
+clean,webcams,DeltaSR,,"alertness τ1, still refresh",42.616,40.655,44.44,6
+clean,webcams,DeltaSR,,"alertness τ2, still refresh",42.279,40.086,33.03,6
+clean,webcams,DeltaSR,,"alertness τ3, still refresh",41.683,39.28,26.54,6
+clean,webcams,DeltaSR,,"alertness τ4, still refresh",41.003,38.516,22.51,6
+clean,webcams,DeltaSR,,"alertness τ6, still refresh",39.648,37.198,17.86,6
+clean,webcams,DeltaSR-C,132.5k,"alertness τ2, still refresh",42.29,40.09,32.56,6
+clean,webcams,DeltaSR-C,135k,"alertness τ2, still refresh",42.283,40.089,32.82,6
+clean,webcams,DeltaSR-C,140k,"alertness τ2, still refresh",42.406,40.189,32.1,6
+h264-crf23,webcams,Bicubic,,released weights,35.853,33.451,0.06,6
+h264-crf23,webcams,Mobile RRN,,released weights,36.89,34.248,27.28,6
+h264-crf23,webcams,FRVSR,,released weights,36.873,34.227,63.61,6
+h264-crf23,webcams,TecoGAN,,released weights,36.143,33.607,63.61,6
+h264-crf23,webcams,CDA-VSR,,released weights,37.768,35.106,78.66,6
+h264-crf23,webcams,EDSR-baseline,,released weights,36.836,34.187,114.24,6
+h264-crf23,webcams,Mobile RRN + frame reuse,,"frame reuse, change threshold 0, refresh every 30 frames",36.927,34.275,26.35,6
+h264-crf23,webcams,Mobile RRN + frame reuse,,"frame reuse, change threshold 1, refresh every 30 frames",36.893,34.239,25.99,6
+h264-crf23,webcams,Mobile RRN + frame reuse,,"frame reuse, change threshold 2, refresh every 30 frames",36.747,34.112,24.13,6
+h264-crf23,webcams,Mobile RRN + frame reuse,,"frame reuse, change threshold 3, refresh every 30 frames",36.552,33.948,21.11,6
+h264-crf23,webcams,Mobile RRN + frame reuse,,"frame reuse, change threshold 4, refresh every 30 frames",36.296,33.74,18.56,6
+h264-crf23,webcams,Mobile RRN + frame reuse,,"frame reuse, change threshold 8, refresh every 30 frames",35.097,32.746,13.92,6
+h264-crf23,webcams,DeltaSR-C,132.5k,"alertness τ2, decoder motion vectors",37.91,34.99,26.69,6
+h264-crf23,webcams,DeltaSR-C,132.5k,"alertness τ3, decoder motion vectors",37.789,34.881,21.53,6
+h264-crf23,webcams,DeltaSR-C,132.5k,"alertness τ4, decoder motion vectors",37.62,34.745,18.16,6
+h264-crf23,webcams,DeltaSR-C,132.5k,"alertness τ6, decoder motion vectors",37.17,34.4,14.03,6
+h264-crf23,webcams,DeltaSR-C,135k,"alertness τ2, decoder motion vectors",38.233,35.216,26.93,6
+h264-crf23,webcams,DeltaSR-C,140k,"alertness τ2, decoder motion vectors",38.341,35.378,25.85,6
+h264-crf23,webcams,DeltaSR,,"alertness τ2, still refresh",36.769,34.134,31.45,6
+clean,doorbells,Bicubic,,released weights,37.302,35.851,0.06,5
+clean,doorbells,Mobile RRN,,released weights,39.764,38.268,27.28,5
+clean,doorbells,FRVSR,,released weights,40.631,39.068,63.61,5
+clean,doorbells,TecoGAN,,released weights,39.443,37.81,63.61,5
+clean,doorbells,EDSR-baseline,,released weights,40.868,39.279,114.24,5
+clean,doorbells,Mobile RRN + frame reuse,,"frame reuse, change threshold 0, refresh every 30 frames",39.84,38.341,22.32,5
+clean,doorbells,Mobile RRN + frame reuse,,"frame reuse, change threshold 1, refresh every 30 frames",39.842,38.3,18.87,5
+clean,doorbells,Mobile RRN + frame reuse,,"frame reuse, change threshold 2, refresh every 30 frames",39.519,37.914,13.46,5
+clean,doorbells,Mobile RRN + frame reuse,,"frame reuse, change threshold 3, refresh every 30 frames",39.144,37.508,10.79,5
+clean,doorbells,Mobile RRN + frame reuse,,"frame reuse, change threshold 4, refresh every 30 frames",38.754,37.113,9.72,5
+clean,doorbells,Mobile RRN + frame reuse,,"frame reuse, change threshold 8, refresh every 30 frames",37.44,35.816,8.16,5
+clean,doorbells,DeltaSR,,"alertness τ1, still refresh",40.49,38.933,26.92,5
+clean,doorbells,DeltaSR,,"alertness τ2, still refresh",40.317,38.684,20.55,5
+clean,doorbells,DeltaSR,,"alertness τ3, still refresh",40.004,38.302,18.34,5
+clean,doorbells,DeltaSR,,"alertness τ4, still refresh",39.694,37.958,17.17,5
+clean,doorbells,DeltaSR,,"alertness τ6, still refresh",39.07,37.322,15.62,5
+clean,doorbells,DeltaSR-C,132.5k,"alertness τ2, still refresh",40.197,38.577,20.24,5
+clean,doorbells,DeltaSR-C,135k,"alertness τ2, still refresh",40.311,38.677,20.51,5
+clean,doorbells,DeltaSR-C,140k,"alertness τ2, still refresh",40.366,38.719,19.9,5
+h264-crf23,doorbells,Bicubic,,released weights,35.07,33.253,0.06,5
+h264-crf23,doorbells,Mobile RRN,,released weights,36.184,34.265,27.28,5
+h264-crf23,doorbells,FRVSR,,released weights,36.523,34.549,63.61,5
+h264-crf23,doorbells,TecoGAN,,released weights,35.381,33.495,63.61,5
+h264-crf23,doorbells,CDA-VSR,,released weights,36.697,34.556,78.66,5
+h264-crf23,doorbells,EDSR-baseline,,released weights,36.582,34.589,114.24,5
+h264-crf23,doorbells,Mobile RRN + frame reuse,,"frame reuse, change threshold 0, refresh every 30 frames",36.281,34.348,20.27,5
+h264-crf23,doorbells,Mobile RRN + frame reuse,,"frame reuse, change threshold 1, refresh every 30 frames",36.286,34.346,18.02,5
+h264-crf23,doorbells,Mobile RRN + frame reuse,,"frame reuse, change threshold 2, refresh every 30 frames",36.238,34.294,14.12,5
+h264-crf23,doorbells,Mobile RRN + frame reuse,,"frame reuse, change threshold 3, refresh every 30 frames",36.131,34.187,11.56,5
+h264-crf23,doorbells,Mobile RRN + frame reuse,,"frame reuse, change threshold 4, refresh every 30 frames",36.018,34.075,10.36,5
+h264-crf23,doorbells,Mobile RRN + frame reuse,,"frame reuse, change threshold 8, refresh every 30 frames",35.444,33.523,8.4,5
+h264-crf23,doorbells,DeltaSR-C,132.5k,"alertness τ2, decoder motion vectors",37.26,35.179,17.59,5
+h264-crf23,doorbells,DeltaSR-C,132.5k,"alertness τ3, decoder motion vectors",37.153,35.072,14.78,5
+h264-crf23,doorbells,DeltaSR-C,132.5k,"alertness τ4, decoder motion vectors",37.05,34.965,13.16,5
+h264-crf23,doorbells,DeltaSR-C,132.5k,"alertness τ6, decoder motion vectors",36.852,34.762,11.19,5
+h264-crf23,doorbells,DeltaSR-C,135k,"alertness τ2, decoder motion vectors",37.245,35.175,17.85,5
+h264-crf23,doorbells,DeltaSR-C,140k,"alertness τ2, decoder motion vectors",37.285,35.213,17.28,5
+h264-crf23,doorbells,DeltaSR,,"alertness τ2, still refresh",36.392,34.439,22.33,5
+clean,reds-dev,Bicubic,,released weights,27.702,26.374,0.06,4
+clean,reds-dev,Mobile RRN,,released weights,29.71,28.37,27.28,4
+clean,reds-dev,FRVSR,,released weights,29.883,28.531,63.61,4
+clean,reds-dev,TecoGAN,,released weights,29.027,27.652,63.61,4
+clean,reds-dev,EDSR-baseline,,released weights,29.706,28.357,114.24,4
+clean,reds-dev,Mobile RRN + frame reuse,,"frame reuse, change threshold 0, refresh every 30 frames",29.71,28.37,27.29,4
+clean,reds-dev,Mobile RRN + frame reuse,,"frame reuse, change threshold 1, refresh every 30 frames",29.709,28.369,27.3,4
+clean,reds-dev,Mobile RRN + frame reuse,,"frame reuse, change threshold 2, refresh every 30 frames",29.699,28.356,27.3,4
+clean,reds-dev,Mobile RRN + frame reuse,,"frame reuse, change threshold 3, refresh every 30 frames",29.656,28.307,27.3,4
+clean,reds-dev,Mobile RRN + frame reuse,,"frame reuse, change threshold 4, refresh every 30 frames",29.564,28.208,27.3,4
+clean,reds-dev,Mobile RRN + frame reuse,,"frame reuse, change threshold 8, refresh every 30 frames",28.799,27.413,27.3,4
+clean,reds-dev,DeltaSR,,"alertness τ2, still refresh",31.479,30.108,79.01,4
+clean,reds-dev,DeltaSR,,"alertness τ3, still refresh",31.381,30.002,73.65,4
+clean,reds-dev,DeltaSR,,"alertness τ4, still refresh",31.212,29.826,68.36,4
+clean,reds-dev,DeltaSR-C,132.5k,"alertness τ2, still refresh",31.417,30.045,78.75,4
+clean,reds-dev,DeltaSR-C,135k,"alertness τ2, still refresh",31.351,29.979,78.74,4
+clean,reds-dev,DeltaSR-C,140k,"alertness τ2, still refresh",31.386,30.01,78.09,4
+h264-crf23,reds-dev,Bicubic,,released weights,26.599,24.83,0.06,4
+h264-crf23,reds-dev,Mobile RRN,,released weights,27.092,25.25,27.28,4
+h264-crf23,reds-dev,FRVSR,,released weights,27.123,25.277,63.61,4
+h264-crf23,reds-dev,TecoGAN,,released weights,26.839,25.018,63.61,4
+h264-crf23,reds-dev,CDA-VSR,,released weights,27.835,26.106,78.66,4
+h264-crf23,reds-dev,EDSR-baseline,,released weights,27.056,25.218,114.24,4
+h264-crf23,reds-dev,DeltaSR-C,132.5k,"alertness τ2, decoder motion vectors, still refresh",27.584,25.692,70.31,4
+clean,webcams-vcd2,Bicubic,,released weights,36.741,35.144,0.06,50
+clean,webcams-vcd2,Mobile RRN,,released weights,39.792,37.985,27.28,50
+clean,webcams-vcd2,FRVSR,,released weights,39.49,37.682,63.61,50
+clean,webcams-vcd2,Mobile RRN + frame reuse,,"frame reuse, change threshold 0, refresh every 30 frames",39.792,37.985,27.3,50
+clean,webcams-vcd2,Mobile RRN + frame reuse,,"frame reuse, change threshold 1, refresh every 30 frames",39.68,37.787,27.25,50
+clean,webcams-vcd2,DeltaSR,,"alertness τ2, still refresh",39.504,37.473,49.78,50
+clean,webcams-vcd2,DeltaSR-C,135k,"alertness τ2, still refresh",39.899,37.807,49.16,50
+h264-crf23,webcams-vcd2,Bicubic,,released weights,34.575,32.148,0.06,50
+h264-crf23,webcams-vcd2,Mobile RRN,,released weights,35.375,32.709,27.28,50
+h264-crf23,webcams-vcd2,FRVSR,,released weights,35.383,32.712,63.61,50
+h264-crf23,webcams-vcd2,CDA-VSR,,released weights,36.146,33.453,78.66,50
+h264-crf23,webcams-vcd2,Mobile RRN + frame reuse,,"frame reuse, change threshold 0, refresh every 30 frames",35.466,32.777,26.28,50
+h264-crf23,webcams-vcd2,Mobile RRN + frame reuse,,"frame reuse, change threshold 1, refresh every 30 frames",35.459,32.764,25.38,50
+h264-crf23,webcams-vcd2,Mobile RRN + frame reuse,,"frame reuse, change threshold 2, refresh every 30 frames",35.408,32.707,22.2,50
+h264-crf23,webcams-vcd2,Mobile RRN + frame reuse,,"frame reuse, change threshold 3, refresh every 30 frames",35.294,32.603,18.93,50
+h264-crf23,webcams-vcd2,DeltaSR-C,135k,"alertness τ2, decoder motion vectors",36.563,33.583,24.16,50
+clean,cctv-meva,Bicubic,,released weights,25.891,24.619,0.06,40
+clean,cctv-meva,Mobile RRN,,released weights,27.914,26.596,27.28,40
+clean,cctv-meva,FRVSR,,released weights,27.771,26.457,63.61,40
+clean,cctv-meva,Mobile RRN + frame reuse,,"frame reuse, change threshold 0, refresh every 30 frames",27.922,26.604,27.16,40
+clean,cctv-meva,Mobile RRN + frame reuse,,"frame reuse, change threshold 1, refresh every 30 frames",27.942,26.619,20.78,40
+clean,cctv-meva,Mobile RRN + frame reuse,,"frame reuse, change threshold 2, refresh every 30 frames",27.931,26.593,8.69,40
+clean,cctv-meva,Mobile RRN + frame reuse,,"frame reuse, change threshold 3, refresh every 30 frames",27.921,26.577,4.43,40
+clean,cctv-meva,Mobile RRN + frame reuse,,"frame reuse, change threshold 4, refresh every 30 frames",27.913,26.568,3.34,40
+clean,cctv-meva,Mobile RRN + frame reuse,,"frame reuse, change threshold 8, refresh every 30 frames",27.879,26.532,2.27,40
+clean,cctv-meva,DeltaSR,,"alertness τ2, still refresh",28.175,26.835,14.47,40
+clean,cctv-meva,DeltaSR-C,135k,"alertness τ2, still refresh",28.15,26.81,14.38,40
+h264-crf23,cctv-meva,Bicubic,,released weights,25.748,24.372,0.06,40
+h264-crf23,cctv-meva,Mobile RRN,,released weights,27.301,25.782,27.28,40
+h264-crf23,cctv-meva,FRVSR,,released weights,27.237,25.724,63.61,40
+h264-crf23,cctv-meva,CDA-VSR,,released weights,27.397,25.916,78.66,40
+h264-crf23,cctv-meva,Mobile RRN + frame reuse,,"frame reuse, change threshold 0, refresh every 30 frames",27.384,25.86,16.6,40
+h264-crf23,cctv-meva,Mobile RRN + frame reuse,,"frame reuse, change threshold 1, refresh every 30 frames",27.397,25.872,12.48,40
+h264-crf23,cctv-meva,Mobile RRN + frame reuse,,"frame reuse, change threshold 2, refresh every 30 frames",27.399,25.872,6.96,40
+h264-crf23,cctv-meva,Mobile RRN + frame reuse,,"frame reuse, change threshold 3, refresh every 30 frames",27.388,25.862,4.41,40
+h264-crf23,cctv-meva,Mobile RRN + frame reuse,,"frame reuse, change threshold 4, refresh every 30 frames",27.378,25.852,3.34,40
+h264-crf23,cctv-meva,Mobile RRN + frame reuse,,"frame reuse, change threshold 8, refresh every 30 frames",27.352,25.826,2.26,40
+h264-crf23,cctv-meva,DeltaSR-C,135k,"alertness τ2, decoder motion vectors",27.619,26.091,8.36,40
+reds4-cda-protocol,reds4,CDA-VSR,,CDA-VSR protocol,28.165,26.545,78.66,4
+reds4-cda-protocol,reds4,Mobile RRN,,CDA-VSR protocol,27.44,25.729,27.28,4
+reds4-cda-protocol,reds4,FRVSR,,CDA-VSR protocol,27.494,25.775,63.61,4
+reds4-cda-protocol,reds4,Bicubic,,CDA-VSR protocol,26.713,25.079,0.06,4
+reds4-cda-protocol,reds4,DeltaSR-C,132.5k,"alertness τ2, decoder motion vectors",27.851,26.102,71.14,4

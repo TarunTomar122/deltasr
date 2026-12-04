@@ -1,0 +1,115 @@
+--- a/libavcodec/h264_mb.c
++++ b/libavcodec/h264_mb.c
+@@ -30,7 +30,9 @@
+
+ #include "libavutil/common.h"
+ #include "libavutil/intreadwrite.h"
++#include "libavutil/time.h"
+ #include "avcodec.h"
++#include "bench_priors.h"
+ #include "h264dec.h"
+ #include "h264_ps.h"
+ #include "qpeldsp.h"
+--- a/libavcodec/h264_mb_template.c
++++ b/libavcodec/h264_mb_template.c
+@@ -38,6 +38,49 @@
+ #define CHROMA_IDC 2
+ #include "h264_mc_template.c"
+
++/* Capture motion-compensated luma before IDCT-add and deblocking. Both
++ * chroma layouts have the same luma block layout. */
++static av_always_inline void FUNC(decode_luma_with_priors)(const H264Context *h, H264SliceContext *sl,
++    int mb_type, int transform_bypass, const int *block_offset, int linesize, uint8_t *dest_y)
++{
++    AVFrameSideData *side = !PIXEL_SHIFT && !MB_FIELD(sl) && !IS_INTRA(mb_type) &&
++        h->avctx->opaque ? av_frame_get_side_data(h->cur_pic.f, BENCH_PRIORS) : NULL;
++    uint8_t prediction[16 * 16];
++    int64_t copy_us = 0;
++    if (side) {
++        int64_t start = av_gettime_relative();
++        for (int i = 0; i < 16; i++)
++            memcpy(prediction + i * 16, dest_y + i * linesize, 16);
++        copy_us = av_gettime_relative() - start;
++    }
++
++    hl_decode_mb_idct_luma(h, sl, mb_type, SIMPLE, transform_bypass,
++                           PIXEL_SHIFT, block_offset, linesize, dest_y, 0);
++
++    if (side) {
++        int64_t start = av_gettime_relative();
++        BenchPriors *prior = (BenchPriors *)side->data;
++        size_t stride = prior->stride;
++        uint8_t *residual = (uint8_t *)(prior->maps + 2 * stride * prior->rows);
++        uint8_t *valid = residual + stride * prior->rows;
++        size_t base = 16 * (sl->mb_x + sl->mb_y * stride);
++        for (int row = 0; row < 16; row++) {
++            for (int col = 0; col < 16; col++) {
++                int block = (col / 8) * 4 + (row / 8) * 8 +
++                            ((col / 4) & 1) + 2 * ((row / 4) & 1);
++                size_t p = base + row * stride + col;
++                const int16_t *mv = sl->mv_cache[0][scan8[block]];
++                prior->maps[2 * p] = mv[0];
++                prior->maps[2 * p + 1] = mv[1];
++                valid[p] = 1;
++                residual[p] = FFABS(dest_y[row * linesize + col] - prediction[16 * row + col]);
++            }
++        }
++        prior->inter_blocks++;
++        prior->export_us += copy_us + av_gettime_relative() - start;
++    }
++}
++
+ static av_noinline void FUNC(hl_decode_mb)(const H264Context *h, H264SliceContext *sl)
+ {
+     const int mb_x    = sl->mb_x;
+@@ -187,8 +230,7 @@
+             }
+         }
+
+-        hl_decode_mb_idct_luma(h, sl, mb_type, SIMPLE, transform_bypass,
+-                               PIXEL_SHIFT, block_offset, linesize, dest_y, 0);
++        FUNC(decode_luma_with_priors)(h, sl, mb_type, transform_bypass, block_offset, linesize, dest_y);
+
+         if ((SIMPLE || !CONFIG_GRAY || !(h->flags & AV_CODEC_FLAG_GRAY)) &&
+             (sl->cbp & 0x30)) {
+@@ -345,7 +387,8 @@
+                       h->h264dsp.biweight_h264_pixels_tab);
+         }
+
+-        for (p = 0; p < plane_count; p++)
++        FUNC(decode_luma_with_priors)(h, sl, mb_type, transform_bypass, block_offset, linesize, dest[0]);
++        for (p = 1; p < plane_count; p++)
+             hl_decode_mb_idct_luma(h, sl, mb_type, SIMPLE, transform_bypass,
+                                    PIXEL_SHIFT, block_offset, linesize,
+                                    dest[p], p);
+--- a/libavcodec/h264_slice.c
++++ b/libavcodec/h264_slice.c
+@@ -38,6 +38,7 @@
+ #include "avcodec.h"
+ #include "h264.h"
+ #include "h264dec.h"
++#include "bench_priors.h"
+ #include "h264data.h"
+ #include "h264chroma.h"
+ #include "h264_ps.h"
+@@ -203,6 +204,20 @@
+                                    pic->reference ? AV_GET_BUFFER_FLAG_REF : 0);
+     if (ret < 0)
+         goto fail;
++
++    if (h->avctx->opaque) {
++        int stride = 16 * h->mb_width, rows = 16 * h->mb_height;
++        AVFrameSideData *side = av_frame_new_side_data(pic->f, BENCH_PRIORS,
++                                  sizeof(BenchPriors) + (size_t)stride * rows * 6);
++        if (!side) {
++            ret = AVERROR(ENOMEM);
++            goto fail;
++        }
++        memset(side->data, 0, side->size);
++        BenchPriors *priors = (BenchPriors *)side->data;
++        priors->stride = stride;
++        priors->rows = rows;
++    }
+
+     if (pic->needs_fg) {
+         pic->f_grain->format = pic->f->format;
