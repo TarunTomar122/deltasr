@@ -85,8 +85,8 @@ All primary scores are full-frame **BT.601 luma PSNR (Y-PSNR)**, no border crop,
 *(Compressed DeltaSR-C uses 140k weights on calls/webcams/doorbells and 135k on `cctv-meva`/`webcams-vcd2`, with decoder motion vectors and still refresh off. Clean DeltaSR-C uses still refresh on.)*
 
 - **Paired bootstrap (20,000 resamples, 95% CI, vs. CDA-VSR):**
-  - Calls / doorbells / webcams (at 135k): $+0.19$ [$+0.14$, $+0.24$] dB, $+0.55$ [$+0.28$, $+0.84$] dB, $+0.47$ [$+0.15$, $+0.79$] dB.
-  - `cctv-meva` (camera-clustered, tile-gated row): $+0.23$ [$+0.16$, $+0.31$] dB (wins 39/40 clips).
+  - Calls / doorbells / webcams (at 135k): $+0.19$ [$+0.14$, $+0.24$] dB, $+0.55$ [$+0.28$, $+0.87$] dB, $+0.47$ [$+0.15$, $+0.78$] dB.
+  - `cctv-meva` (camera-clustered, tile-gated row): $+0.22$ [$+0.15$, $+0.31$] dB (wins 39/40 clips).
   - `webcams-vcd2`: $+0.42$ [$+0.32$, $+0.52$] dB (wins 49/50 clips).
 - **Clean REDS4 (strict fp32, RGB PSNR):** DeltaSR scores **30.311 dB** dense / **30.296 dB** spiking (~73% of dense work).
 - **Compressed REDS4 (CDA-VSR protocol, RGB PSNR):** CDA-VSR **26.545 dB** (paper reports 26.70 dB) vs. DeltaSR-C (132.5k)` **26.10 dB** at 71.1 G per frame ($\tau=2$) or 77.7 G per frame (charge-only).
@@ -107,6 +107,6 @@ All primary scores are full-frame **BT.601 luma PSNR (Y-PSNR)**, no border crop,
 1. **Clean high-motion webcams:** On clean `webcams-vcd2` (constant gesturing), Mobile RRN (39.79 dB @ 27.3 G per frame) beats DeltaSR-C (39.90 dB @ 49.2 G per frame) in quality per unit compute.
 2. **Ultra-low budgets on very still scenes:** On clean `cctv-meva`, Mobile RRN with frame reuse reaches 27.91 dB at 3.3 G per frame, cheaper than DeltaSR's 28.18 dB at 14.5 G per frame.
 3. **Busy compressed video:** On compressed REDS4 under CDA-VSR's protocol, CDA-VSR leads by 0.45 dB RGB-PSNR (26.55 vs. 26.10 dB) at similar compute.
-4. **Clean REDS4 ceiling:** DeltaSR (30.31 dB) does not match TS-Mamba's 30.74 dB live record (~112 G per frame).
+4. **Clean REDS4 ceiling:** DeltaSR (30.31 dB) does not match TS-Mamba's 30.73 dB at ~112 G per frame.
 5. **Single codec profile and small original sets:** Fine-tuning and most compressed evaluations use one H.264 setting (CRF 23, GOP 30, no B-frames). Calls (6) and doorbells (5) are small sets, though MEVA (40) and VCD2 (50) corroborate the compressed results.
 6. **No neuromorphic/FPGA energy measurement:** Event counts are measured multiply-add counts, not physical energy on neuromorphic silicon or FPGA.

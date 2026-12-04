@@ -30,7 +30,7 @@ DeltaSR-C ($\tau=2$, H.264 decoder motion vectors, still refresh off) vs. **CDA-
 | CCTV (`cctv-meva`) | 40 | **27.62 dB** @ 8.4 G | 27.40 dB | 27.30 dB | 9.4× less |
 | Webcams (`webcams-vcd2`) | 50 | **36.56 dB** @ 24.2 G | 36.15 dB | 35.38 dB | 3.3× less |
 
-*(Final 140k checkpoint on calls, webcams, doorbells; 135k checkpoint on `cctv-meva` and `webcams-vcd2`. Paired bootstrap 95% intervals over clips/cameras are strictly positive on all five sets: $+0.23$ [$+0.16$, $+0.31$] dB on 39/40 MEVA clips and $+0.42$ [$+0.32$, $+0.52$] dB on 49/50 VCD2 clips.)*
+*(Final 140k checkpoint on calls, webcams, doorbells; 135k checkpoint on `cctv-meva` and `webcams-vcd2`. Paired bootstrap 95% intervals over clips/cameras are strictly positive on all five sets: $+0.22$ [$+0.15$, $+0.31$] dB on 39/40 MEVA clips and $+0.42$ [$+0.32$, $+0.52$] dB on 49/50 VCD2 clips.)*
 
 ![Compressed H.264: DeltaSR-C vs. CDA-VSR and other live models, quality vs. compute](docs/paper/figs/frontier_h264.png)
 
@@ -111,7 +111,7 @@ Where the model does **not** win:
 - **Clean webcams with constant gesturing (`webcams-vcd2`, 50 clips):** Mobile RRN reaches 39.79 dB at 27.3 G per frame, beating our 39.90 dB at 49.2 G per frame per unit compute.
 - **Very low budgets on very still scenes:** Mobile RRN with change-triggered frame reuse is cheaper on clean `cctv-meva` (27.91 dB at 3.3 G per frame vs. our 28.18 dB at 14.5 G per frame).
 - **Busy compressed video (REDS4 under CDA-VSR's protocol):** CDA-VSR leads at 26.55 dB RGB-PSNR vs. our 26.10 dB at similar compute (78.7 vs. 71.1–77.7 G per frame).
-- **Clean REDS4 ceiling:** DeltaSR reaches 30.31 dB dense (30.30 dB spiking) on clean REDS4, below TS-Mamba's 30.74 dB live record (~112 G per frame).
+- **Clean REDS4 ceiling:** DeltaSR reaches 30.31 dB dense (30.30 dB spiking) on clean REDS4, below TS-Mamba's 30.73 dB at ~112 G per frame.
 - **Hardware proxy:** event compute is a measured event multiply-add count (validated within 4% of BasicVSR++'s published count), not measured energy on neuromorphic or FPGA hardware.
 
 ---
