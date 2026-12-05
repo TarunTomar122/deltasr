@@ -95,6 +95,21 @@ Adjust `--tau` at run time (for example `--tau 1` for maximum quality, `--tau 4`
 
 ---
 
+## Live demo
+
+Upscale your webcam or any video live in the browser, with the spike overlay and the alertness dial:
+
+```bash
+./demo/run_demo.sh   # then open http://localhost:8770
+```
+
+On an Apple M1 Max, custom Metal kernels that compute only the active tiles run DeltaSR at **31–43 fps** on still-camera
+clips (video call, doorbell) and about 12 fps on busy moving-camera video. See [demo/README.md](demo/README.md).
+
+![DeltaSR live demo: wipe between the 180p input and the 720p output, with recomputed tiles in orange](demo/docs/screenshot.png)
+
+---
+
 ## Benchmark reproduction
 
 Full instructions for preparing the benchmark inputs, running rivals, verifying the compute counter, and regenerating tables and figures are in [docs/REPRODUCE.md](docs/REPRODUCE.md). See [docs/TRAINING.md](docs/TRAINING.md) to retrain both checkpoints.

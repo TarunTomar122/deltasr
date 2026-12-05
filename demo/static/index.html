@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeltaSR Live</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark"></span>DeltaSR<span class="sub">live ×4</span></div>
+  <div class="stats" id="stats">
+    <div class="stat wide"><canvas id="spark" width="240" height="56"></canvas><div><b id="sG">–</b><span id="sGLabel">G / frame</span></div></div>
+    <div class="stat"><b id="sTiles">–</b><span>tiles active</span></div>
+    <div class="stat"><b id="sFps">–</b><span>fps</span></div>
+    <div class="stat"><b id="sLat">–</b><span>ms latency</span></div>
+    <div class="chip" id="device" title="Model device">–</div>
+  </div>
+</header>
+
+<main class="stage-wrap">
+  <div id="stage" class="stage view-wipe">
+    <div class="pane" id="paneA">
+      <video id="video" muted playsinline loop></video>
+      <canvas id="cvA" width="1280" height="720"></canvas>
+      <canvas id="cvOrig" width="1280" height="720"></canvas>
+      <span class="pill left" id="pillA">Input 180p</span>
+    </div>
+    <div class="pane" id="paneB">
+      <canvas id="cvB" width="1280" height="720"></canvas>
+      <canvas id="cvSpk" width="80" height="45"></canvas>
+      <span class="pill right" id="pillB"><i class="dot"></i>DeltaSR 720p</span>
+    </div>
+    <div class="handle" id="handle"><span class="knob"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+
+    <div class="empty" id="empty">
+      <div class="drop">
+        <div class="big">320×180 <span>→</span> 1280×720</div>
+        <div class="row">
+          <button class="btn" data-src="camera"><svg viewBox="0 0 24 24"><path d="M15 10l5-3v10l-5-3M3 7h12v10H3z"/></svg>Camera</button>
+          <button class="btn" data-src="file"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Video file</button>
+          <button class="btn" data-src="url"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 006 0l3-3a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-3 3a4 4 0 006 6l1-1"/></svg>URL</button>
+        </div>
+        <div class="hint">drop mp4 · webm · mov</div>
+      </div>
+    </div>
+    <div class="dropzone" id="dropzone">Drop video</div>
+    <div class="loading" id="waiting"><span></span></div>
+  </div>
+</main>
+
+<footer class="dock">
+  <div class="group">
+    <button class="icon" data-src="camera" title="Camera"><svg viewBox="0 0 24 24"><path d="M15 10l5-3v10l-5-3M3 7h12v10H3z"/></svg></button>
+    <button class="icon" data-src="file" title="Video file"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg></button>
+    <button class="icon" data-src="url" title="Video URL"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 006 0l3-3a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-3 3a4 4 0 006 6l1-1"/></svg></button>
+  </div>
+
+  <button class="primary" id="downscale" title="Space">Downscale <span class="arrow">→ 180p</span></button>
+
+  <div class="seg" id="view">
+    <button data-view="wipe" class="on">Wipe</button>
+    <button data-view="side">Side by side</button>
+  </div>
+
+  <div class="seg" id="compare" title="Left side">
+    <button data-cmp="bicubic" class="on">Bicubic</button>
+    <button data-cmp="nearest">Pixels</button>
+    <button data-cmp="source">Source</button>
+  </div>
+
+  <button class="toggle" id="spikes" title="S"><i class="dot"></i>Spikes</button>
+
+  <label class="tau" title="Alertness τ">
+    <span class="tau-label">τ</span>
+    <input type="range" id="tau" min="1" max="8" step="0.5" value="2">
+    <b id="tauVal">2.0</b>
+  </label>
+
+  <div class="seg" id="engine" title="Engine">
+    <button data-mode="sparse" title="Spiking, active tiles only (Metal kernels)">Sparse</button>
+    <button data-mode="fast" title="Tile gating with dense convolutions, no charge neurons">Dense</button>
+    <button data-mode="exact" title="Bit-exact spiking reference">Exact</button>
+  </div>
+  <button class="toggle" id="everyFrame" title="Feed every frame of the file (playback runs at model speed)">Every frame</button>
+  <button class="icon" id="reset" title="Reset state (R)"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 108-8 8 8 0 00-6 2.7M4 4v4h4"/></svg></button>
+</footer>
+
+<div class="popover" id="urlBox">
+  <input id="urlInput" type="url" placeholder="https://…/video.mp4" spellcheck="false">
+  <button class="btn small" id="urlGo">Load</button>
+</div>
+<input type="file" id="fileInput" accept="video/*,.mp4,.webm,.mov,.m4v,.mkv" hidden>
+<div class="toast" id="toast"></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

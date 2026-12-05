@@ -1,0 +1,8 @@
+# DeltaSR live demo. Also needs the DeltaSR repository and the SPyNet weights (see README).
+torch>=2.5
+numpy
+pillow
+scipy
+aiohttp>=3.9
+# Optional: runs the optical flow on the CPU (Core ML) beside the GPU in fast mode.
+coremltools>=8.0; sys_platform == "darwin"
