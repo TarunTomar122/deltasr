@@ -35,6 +35,9 @@ a:hover{color:var(--link-hover);border-bottom-color:var(--link-hover)}
 header.top{text-align:center;margin:4.5rem auto 3rem;max-width:720px}
 header.top h1{font-family:var(--display);font-weight:300;font-size:2.5rem;letter-spacing:.04em;line-height:1.2;margin-bottom:.6rem}
 header.top .byline{font-size:.95rem;color:var(--muted);letter-spacing:.03em;font-style:italic}
+header.top .links{margin-top:1.2rem;display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem}
+header.top .links a{font-size:.95rem;letter-spacing:.02em;color:var(--accent);border:1px solid var(--border);border-radius:999px;padding:.35rem .95rem;background:var(--bg)}
+header.top .links a:hover{border-color:var(--accent);color:var(--ink)}
 header.top::after{content:'';display:block;width:60px;height:1px;background:var(--accent-light);opacity:.5;margin:2.5rem auto 0}
 .prose p.t,.prose h2,.prose ul.t{max-width:680px;margin-left:auto;margin-right:auto;
   background:rgba(253,251,247,.85);box-shadow:0 0 0 .6rem rgba(253,251,247,.85)}
@@ -170,6 +173,7 @@ footer::before{content:'';display:block;width:60px;height:1px;background:var(--a
 <header class="top">
   <h1>DeltaSR: Spiking Video Upscaling with Online Alertness Tuning</h1>
   <p class="byline">Dynamic ×4 super-resolution that trades compute for quality in real time, with no retraining · December 2026</p>
+  <p class="links"><a href="deltasr.pdf">Paper (PDF)</a><a href="https://github.com/TarunTomar122/deltasr">Code on GitHub</a><a href="https://huggingface.co/tarat122/deltasr">Weights on Hugging Face</a></p>
 </header>
 
 <h2>The core idea</h2>
