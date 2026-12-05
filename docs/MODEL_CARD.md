@@ -49,8 +49,9 @@
 | **Microsoft VCD** | DeltaSR-C fine-tuning (50% mix) | 31 talking-head clips after review; all people and rooms in the 6 webcam test clips held out | **CDLA-Permissive-2.0** |
 
 ### Training summary
-- **DeltaSR:** Trained from scratch on REDS with 15-frame windows of $64\times 64$ low-res crops, batch 8, 20% repeated-frame windows, Charbonnier loss on every frame. Adam lr $4\times 10^{-4}$ for 100k steps + cosine cool-down to 130k steps (+0.10 dB), EMA weights. Spiking phase (learned thresholds + small work penalty) over the last 30k steps.
-- **Codec-aware fine-tune (DeltaSR-C):** Initialised from DeltaSR EMA at 130k; 50% REDS + 50% Microsoft VCD; half of draws re-encoded with H.264 CRF 23 (single reference, no B-frames, GOP 30) with decoder priors; 100-frame windows, batch 2, $64\times 64$ crops. Adapters trained alone for 500 updates, then all weights at constant lr $5\times 10^{-5}$ with reconstruction loss only for 10k updates (130k $\to$ 140k) on a single 1/7 H200 slice.
+- **DeltaSR:** Trained from scratch on REDS with 15-frame windows of $64\times 64$ low-res crops, batch 8, 20% repeated-frame windows, Charbonnier loss on every frame. Adam lr $4\times 10^{-4}$ for 100k steps + cosine cool-down to 130k steps (+0.10 dB), EMA weights. Spiking phase (learned thresholds + small work penalty) over the last 30k steps. Trained on a single 1/7 H200 slice (MIG `1g.18gb`): about 17 h dense + 12.5 h spiking.
+- **Codec-aware fine-tune (DeltaSR-C):** Initialised from DeltaSR EMA at 130k; 50% REDS + 50% Microsoft VCD; half of draws re-encoded with H.264 CRF 23 (single reference, no B-frames, GOP 30) with decoder priors; 100-frame windows, batch 2, $64\times 64$ crops. Adapters trained alone for 500 updates, then all weights at constant lr $5\times 10^{-5}$ with reconstruction loss only for 10k updates (130k $\to$ 140k) on a single 1/7 H200 slice, about 14 h.
+- **Total training compute:** about 43 slice-hours on one 18 GB H200 slice (roughly 6 full-H200 hours) for both released checkpoints, excluding development experiments and evaluation.
 
 ---
 

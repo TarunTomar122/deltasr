@@ -99,6 +99,8 @@ Adjust `--tau` at run time (for example `--tau 1` for maximum quality, `--tau 4`
 
 Full instructions for preparing the benchmark inputs, running rivals, verifying the compute counter, and regenerating tables and figures are in [docs/REPRODUCE.md](docs/REPRODUCE.md). See [docs/TRAINING.md](docs/TRAINING.md) to retrain both checkpoints.
 
+**Training compute.** Both released checkpoints were trained on a single 18 GB slice of one NVIDIA H200 (one-seventh of the GPU, MIG `1g.18gb`): about 17 hours for the 100k dense steps, 12.5 hours for the 30k-step spiking phase, and 14 hours for the 10k-step DeltaSR-C fine-tune. That is about 43 slice-hours in total, roughly 6 full-H200 hours. These figures cover the released training runs, not development experiments or benchmark evaluation.
+
 ---
 
 ## Results summary and honest losses

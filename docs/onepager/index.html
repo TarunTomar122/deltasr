@@ -291,11 +291,12 @@ footer::before{content:'';display:block;width:60px;height:1px;background:var(--a
   <tr><td><b>Loss function</b></td><td>Smooth L1 loss scored on every frame against the real high-res target</td></tr>
   <tr><td><b>Schedule</b></td><td>Adam for 100,000 steps + cosine learning-rate cool-down to 130,000 steps (worth ~+0.10 dB); final weights are a running average</td></tr>
   <tr><td><b>Spiking phase</b></td><td>Enabled for the last 30,000 steps with learned per-neuron thresholds and a small penalty for every message sent</td></tr>
+  <tr><td><b>Training compute</b></td><td>One 18 GB slice (one-seventh) of a single NVIDIA H200: about 17 h dense + 12.5 h spiking for DeltaSR, plus 14 h for the DeltaSR-C fine-tune. About <b>43 slice-hours in total</b> (roughly 6 full-H200 hours)</td></tr>
   <tr><td><b>Real-time speed</b></td><td>21.5–23.2 ms per frame on one RTX 2080 Ti (worst frame: 23–26 ms)</td></tr>
 </table>
 
 <p class="t">On busy REDS video, enabling spiking costs only <b>0.011–0.015 dB</b> compared to running the same model fully dense, while cutting work down to roughly <b>75%</b>.</p>
-<p class="t"><b>What's training now:</b> Because REDS is all motion, the model has never seen a long, still video call. We are currently fine-tuning it on 100-frame clips from Microsoft's <b>VCD</b> video-call dataset (with test people and rooms held out), mixed with REDS, half of which is compressed with <b>H.264</b> to mimic real calls. We will only keep this fine-tune if it beats the current model at the same compute.</p>
+<p class="t"><b>Codec-aware fine-tune (DeltaSR-C):</b> Because REDS is all motion, the base model never saw a long, still video call. DeltaSR-C continues for 10,000 more steps on 100-frame clips from Microsoft's <b>VCD</b> video-call dataset (with test people and rooms held out), mixed with REDS, half of which is compressed with <b>H.264</b> to mimic real calls. Two small adapters read the decoder's motion vectors and residuals.</p>
 
 <h2>How it compares</h2>
 <p class="t first">We tested the model across four scenarios: <b>video calls</b> (6 clips), <b>webcams</b>, <b>doorbell cameras</b>, and <b>busy REDS clips</b> (as a control). Every model received the same 4× downscaled input, tested both clean and after <b>H.264 compression</b>.</p>

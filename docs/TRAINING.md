@@ -101,7 +101,7 @@ python -m scripts.export_checkpoint runs/deltasr-spiking/snap_130000.pt runs/exp
 python -m scripts.export_checkpoint runs/deltasr-codec/snap_140000.pt runs/export/deltasr-c-140k.pt
 ```
 
-The commands export to a separate directory to preserve the published weights and checksums. The historical wall-clock time and exact software and device settings are unavailable. The [validation figure](figs/curves.png) plots the recorded points in [validation.csv](../results/training/validation.csv). The legend identifies the evaluation window and weights for each point. EMA weights are an exponential moving average of the training weights. The trainer writes JSON Lines metrics under `runs/<name>/log.jsonl` for new runs, and [plot_curves.py](../scripts/plot_curves.py) plots them.
+The commands export to a separate directory to preserve the published weights and checksums. All three stages ran on a single NVIDIA H200 MIG slice (`1g.18gb`, one-seventh of the GPU, 18 GB): dense 0–100k took about 17 hours (0.61 s per update), the spiking phase 100k–130k about 12.5 hours (about 40 updates per minute), and the DeltaSR-C fine-tune 130k–140k about 14 hours. That is about 43 slice-hours in total, roughly 6 full-H200 hours. Exact software versions for the historical runs were not recorded. The [validation figure](figs/curves.png) plots the recorded points in [validation.csv](../results/training/validation.csv). The legend identifies the evaluation window and weights for each point. EMA weights are an exponential moving average of the training weights. The trainer writes JSON Lines metrics under `runs/<name>/log.jsonl` for new runs, and [plot_curves.py](../scripts/plot_curves.py) plots them.
 
 ## Ablations and figures
 
