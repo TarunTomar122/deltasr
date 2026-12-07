@@ -2,6 +2,7 @@
 
 ## 1. Model overview
 
+- **Paper:** [DeltaSR: Spiking Video Upscaling with Online Alertness Tuning](https://arxiv.org/abs/2612.07397) (arXiv:2612.07397).
 - **Models:** DeltaSR (base clean upscaler) and DeltaSR-C (codec-aware fine-tuned upscaler for clean and H.264 streams).
 - **Task:** Causal (online) $\times 4$ video super-resolution ($180\times 320 \to 720\times 1280$). Each output frame is produced before the next input frame is read; no future frames are used.
 - **Size and precision:** 1.8 M parameters; quantisation-aware 8-bit weights and 10-bit activations from the first training step.
@@ -111,3 +112,19 @@ All primary scores are full-frame **BT.601 luma PSNR (Y-PSNR)**, no border crop,
 4. **Clean REDS4 ceiling:** DeltaSR (30.31 dB) does not match TS-Mamba's 30.73 dB at ~112 G per frame.
 5. **Single codec profile and small original sets:** Fine-tuning and most compressed evaluations use one H.264 setting (CRF 23, GOP 30, no B-frames). Calls (6) and doorbells (5) are small sets, though MEVA (40) and VCD2 (50) corroborate the compressed results.
 6. **No neuromorphic/FPGA energy measurement:** Event counts are measured multiply-add counts, not physical energy on neuromorphic silicon or FPGA.
+
+---
+
+## 8. Citation
+
+```bibtex
+@misc{tomar2026deltasr,
+  title         = {DeltaSR: Spiking Video Upscaling with Online Alertness Tuning},
+  author        = {Tomar, Tarun},
+  year          = {2026},
+  eprint        = {2612.07397},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.07397}
+}
+```

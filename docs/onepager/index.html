@@ -173,7 +173,7 @@ footer::before{content:'';display:block;width:60px;height:1px;background:var(--a
 <header class="top">
   <h1>DeltaSR: Spiking Video Upscaling with Online Alertness Tuning</h1>
   <p class="byline">Dynamic ×4 super-resolution that trades compute for quality in real time, with no retraining · December 2026</p>
-  <p class="links"><a href="deltasr.pdf">Paper (PDF)</a><a href="https://github.com/TarunTomar122/deltasr">Code on GitHub</a><a href="https://huggingface.co/tarat122/deltasr">Weights on Hugging Face</a><a href="https://github.com/TarunTomar122/deltasr/tree/main/demo">Live demo</a></p>
+  <p class="links"><a href="https://arxiv.org/abs/2612.07397">Paper on arXiv</a><a href="https://github.com/TarunTomar122/deltasr">Code on GitHub</a><a href="https://huggingface.co/tarat122/deltasr">Weights on Hugging Face</a><a href="https://github.com/TarunTomar122/deltasr/tree/main/demo">Live demo</a></p>
 </header>
 
 <h2>The core idea</h2>
@@ -379,7 +379,7 @@ footer::before{content:'';display:block;width:60px;height:1px;background:var(--a
   <li><b>Event-driven hardware:</b> Our compute numbers count the work an event-driven chip would do. On a standard GPU the model still runs its full <b>~112 G per frame</b> (43–46 fps on an RTX 2080 Ti). We have not measured it on a neuromorphic chip or FPGA yet.</li>
 </ul>
 
-<footer>Numbers come from frozen test clips scored once per model with the same code; every model is run from its released weights.<br>COMISR and EGVSR are left out because their released weights were trained for a different shrinking method and score below bicubic here.</footer>
+<footer>Numbers come from frozen test clips scored once per model with the same code; every model is run from its released weights.<br>COMISR and EGVSR are left out because their released weights were trained for a different shrinking method and score below bicubic here.<br>Cite: Tarun Tomar, <a href="https://arxiv.org/abs/2612.07397">DeltaSR: Spiking Video Upscaling with Online Alertness Tuning</a>, arXiv:2612.07397, 2026.</footer>
 </div>
 
 <script>

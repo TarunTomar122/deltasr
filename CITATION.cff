@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use DeltaSR, please cite the paper."
+title: "DeltaSR: Spiking Video Upscaling with Online Alertness Tuning"
+authors:
+  - family-names: Tomar
+    given-names: Tarun
+repository-code: "https://github.com/TarunTomar122/deltasr"
+url: "https://taruntomar122.github.io/deltasr/"
+license: MIT
+preferred-citation:
+  type: article
+  title: "DeltaSR: Spiking Video Upscaling with Online Alertness Tuning"
+  authors:
+    - family-names: Tomar
+      given-names: Tarun
+  journal: "arXiv preprint"
+  year: 2026
+  identifiers:
+    - type: other
+      value: "arXiv:2612.07397"
+  url: "https://arxiv.org/abs/2612.07397"

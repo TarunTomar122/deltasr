@@ -1,12 +1,14 @@
 # DeltaSR: Spiking Video Upscaling with Online Alertness Tuning
 
+[![arXiv](https://img.shields.io/badge/arXiv-2612.07397-b31b1b.svg)](https://arxiv.org/abs/2612.07397) [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Weights-tarat122%2Fdeltasr-yellow)](https://huggingface.co/tarat122/deltasr) [![One-pager](https://img.shields.io/badge/One--pager-taruntomar122.github.io%2Fdeltasr-blue)](https://taruntomar122.github.io/deltasr/)
+
 **Causal $\times 4$ video super-resolution whose compute follows scene activity, with one run-time alertness setting ($\tau$) that trades quality for compute with no retraining.**
 
 **DeltaSR** upscales each frame as it arrives. It carries features and the previous output from one frame to the next, so an unchanged patch of background can reuse its last result. **Alertness** $\tau$ sets how much a $4\times 4$ patch must change before DeltaSR recomputes it. At $\tau=1$, small changes can wake a patch. Raising $\tau$ reuses more patches, saving work at some cost to image quality. Inside an active patch, each charge neuron has its own learned threshold for when to send an activation update.
 
 **DeltaSR-C** also uses motion and other signals already available from an H.264 decoder. The benchmark commands use `v4` as the model identifier and select these signals with `--flow codec` and the DeltaSR-C checkpoint.
 
-Read the [paper (PDF)](docs/paper/main.pdf) or the [interactive one-page summary](https://taruntomar122.github.io/deltasr/).
+Read the paper on [arXiv:2612.07397](https://arxiv.org/abs/2612.07397) ([PDF](https://arxiv.org/pdf/2612.07397)) or the [interactive one-page summary](https://taruntomar122.github.io/deltasr/).
 
 [![A bear crosses a driveway at night: compute stays low until it moves, and only the tiles it touches spike](docs/figs/bear.gif)](demos/bear.mp4)
 
@@ -168,6 +170,22 @@ Evaluation and training rely on the following public datasets under their respec
 - **Xiph.org video conferencing clips** — Public domain (6 call clips).
 - **Wikimedia Commons doorbell / home-camera clips** — Public domain (5 doorbell clips).
 - **MEVA** (Corona et al., WACV 2021) — **CC BY 4.0** (40 ground-camera clips across 23 cameras and 4 sites).
+
+## Citation
+
+If you use DeltaSR, please cite:
+
+```bibtex
+@misc{tomar2026deltasr,
+  title         = {DeltaSR: Spiking Video Upscaling with Online Alertness Tuning},
+  author        = {Tomar, Tarun},
+  year          = {2026},
+  eprint        = {2612.07397},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.07397}
+}
+```
 
 ## Licence
 
