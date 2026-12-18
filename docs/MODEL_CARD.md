@@ -3,6 +3,7 @@
 ## 1. Model overview
 
 - **Paper:** [DeltaSR: Spiking Video Upscaling with Online Alertness Tuning](https://arxiv.org/abs/2612.07397) (arXiv:2612.07397).
+- **Demo:** [https://huggingface.co/spaces/tarat122/deltasr](https://huggingface.co/spaces/tarat122/deltasr) (browser, GPU-backed).
 - **Models:** DeltaSR (base clean upscaler) and DeltaSR-C (codec-aware fine-tuned upscaler for clean and H.264 streams).
 - **Task:** Causal (online) $\times 4$ video super-resolution ($180\times 320 \to 720\times 1280$). Each output frame is produced before the next input frame is read; no future frames are used.
 - **Size and precision:** 1.8 M parameters; quantisation-aware 8-bit weights and 10-bit activations from the first training step.

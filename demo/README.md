@@ -1,5 +1,7 @@
 # DeltaSR live demo
 
+No Mac handy? Try DeltaSR in the browser on the [Hugging Face Space](https://huggingface.co/spaces/tarat122/deltasr) (upload a video, GPU-backed).
+
 Live ×4 upscaling (320×180 → 1280×720) of your webcam or any video, in the browser, with one recurrent DeltaSR stream
 running locally.
 

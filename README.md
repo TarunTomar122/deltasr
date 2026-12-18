@@ -1,6 +1,6 @@
 # DeltaSR: Spiking Video Upscaling with Online Alertness Tuning
 
-[![arXiv](https://img.shields.io/badge/arXiv-2612.07397-b31b1b.svg)](https://arxiv.org/abs/2612.07397) [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Weights-tarat122%2Fdeltasr-yellow)](https://huggingface.co/tarat122/deltasr) [![One-pager](https://img.shields.io/badge/One--pager-taruntomar122.github.io%2Fdeltasr-blue)](https://taruntomar122.github.io/deltasr/)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.07397-b31b1b.svg)](https://arxiv.org/abs/2612.07397) [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Weights-tarat122%2Fdeltasr-yellow)](https://huggingface.co/tarat122/deltasr) [![Demo](https://img.shields.io/badge/%F0%9F%A4%97%20Demo-Spaces-orange)](https://huggingface.co/spaces/tarat122/deltasr) [![One-pager](https://img.shields.io/badge/One--pager-taruntomar122.github.io%2Fdeltasr-blue)](https://taruntomar122.github.io/deltasr/)
 
 **Causal $\times 4$ video super-resolution whose compute follows scene activity, with one run-time alertness setting ($\tau$) that trades quality for compute with no retraining.**
 
@@ -99,7 +99,9 @@ Adjust `--tau` at run time (for example `--tau 1` for maximum quality, `--tau 4`
 
 ## Live demo
 
-Upscale your webcam or any video live in the browser, with the spike overlay and the alertness dial:
+**Try it in your browser, no install:** the [DeltaSR Space on Hugging Face](https://huggingface.co/spaces/tarat122/deltasr) upscales any uploaded video ×4 on a GPU, with the alertness dial, the recomputed-tile overlay and per-run compute savings.
+
+**Run it locally in real time:** upscale your webcam or any video live in the browser, with the spike overlay and the alertness dial:
 
 ```bash
 ./demo/run_demo.sh   # then open http://localhost:8770

@@ -173,7 +173,7 @@ footer::before{content:'';display:block;width:60px;height:1px;background:var(--a
 <header class="top">
   <h1>DeltaSR: Spiking Video Upscaling with Online Alertness Tuning</h1>
   <p class="byline">Dynamic ×4 super-resolution that trades compute for quality in real time, with no retraining · December 2026</p>
-  <p class="links"><a href="https://arxiv.org/abs/2612.07397">Paper on arXiv</a><a href="https://github.com/TarunTomar122/deltasr">Code on GitHub</a><a href="https://huggingface.co/tarat122/deltasr">Weights on Hugging Face</a><a href="https://github.com/TarunTomar122/deltasr/tree/main/demo">Live demo</a></p>
+  <p class="links"><a href="https://arxiv.org/abs/2612.07397">Paper on arXiv</a><a href="https://github.com/TarunTomar122/deltasr">Code on GitHub</a><a href="https://huggingface.co/tarat122/deltasr">Weights on Hugging Face</a><a href="https://huggingface.co/spaces/tarat122/deltasr">Live demo</a></p>
 </header>
 
 <h2>The core idea</h2>
@@ -286,7 +286,8 @@ footer::before{content:'';display:block;width:60px;height:1px;background:var(--a
 <p class="t">On video calls, going from τ1 to τ8 cuts compute by almost two thirds (49.5 G to 17 G) for a loss of about 0.8 dB. On busy video the savings are smaller, because there is simply more change to process. That is exactly the point: the model spends where the picture needs it.</p>
 
 <h2>Try it live</h2>
-<p class="t first">The repository includes a live demo: point it at your laptop camera or any video, press Downscale, and watch DeltaSR upscale the 180p stream to 720p in real time, with the recomputed tiles lit up and the alertness dial under your thumb. On an Apple M1 Max, custom Metal kernels that compute only the active tiles reach <b>31–43 fps</b> on still-camera clips like video calls and doorbells, and about 12 fps on busy moving-camera video, so the speed follows the scene just like the compute does.</p>
+<p class="t first"><b>Try it in your browser</b> on the <a href="https://huggingface.co/spaces/tarat122/deltasr">DeltaSR Hugging Face Space</a>: upload any video and DeltaSR upscales it ×4 on a GPU, with the alertness dial, the recomputed tiles lit up and the compute saved for each run.</p>
+<p class="t">The repository also includes a real-time local demo: point it at your laptop camera or any video, press Downscale, and watch DeltaSR upscale the 180p stream to 720p in real time, with the recomputed tiles lit up and the alertness dial under your thumb. On an Apple M1 Max, custom Metal kernels that compute only the active tiles reach <b>31–43 fps</b> on still-camera clips like video calls and doorbells, and about 12 fps on busy moving-camera video, so the speed follows the scene just like the compute does.</p>
 <div class="figure">
   <img src="demo/live_demo.png" alt="DeltaSR live demo: wipe between the 180p input and the 720p output, with recomputed tiles in orange" style="width:100%;max-width:960px;display:block;margin:0 auto;border:1px solid var(--border);border-radius:3px">
   <p class="caption">Run it with <code>./demo/run_demo.sh</code> and open http://localhost:8770. Instructions: <a href="https://github.com/TarunTomar122/deltasr/tree/main/demo">demo/README.md</a>.</p>
